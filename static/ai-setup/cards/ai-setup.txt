@@ -3,7 +3,7 @@ oneillo.com
 
 How Orlando's AI setup fits together.
 Orlando chats with a Claude Code session from the Mac or his phone.
-Orlando uses his apps: Corillo (review documents with an agent), Brega (a to-do list shared with agents), Pregón (publish a post), and Latido (a window onto the heartbeat).
+Orlando uses his apps: Corillo (review documents with an agent), Brega (a to-do list shared with agents), and Pregón (publish a post).
 Corillo and Brega pass comments, edits, and tasks to a session and back.
 While Orlando is away, the Heartbeat (jobs on a timer) and the Relay (a roadmap, one fresh session per batch) start sessions.
 A session reads the rules at the start: global, workspace, and project.

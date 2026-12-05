@@ -36,7 +36,7 @@ madeBy: "setup-share"
 
 **Works with:**
 - **Calls:** <a href="/ai-setup/skills/tune-setup/">Tune setup</a>.
-- **Called by:** <a href="/ai-setup/skills/tune-setup/">Tune setup</a> and <a href="/ai-setup/rules/workspace/">Workspace rules</a>.
+- **Called by:** <a href="/ai-setup/skills/tune-setup/">Tune setup</a>.
 
 </div>
 

@@ -1,8 +1,8 @@
 ---
-title: "Heartbeat: a Claude Code skill that manages scheduled jobs on your Mac"
+title: "Heartbeat: a Claude Code skill that manages scheduled jobs on a Mac"
 date: 2026-11-22
-lastmod: 2026-11-27
-summary: "AI-written: Adds, changes, pauses, or removes scheduled jobs on a Mac scheduler that runs a free check first, then a capped agent session if there is work."
+lastmod: 2026-12-04
+summary: "AI-written: Adds, changes, pauses, or removes scheduled jobs on a Mac, each a free check followed by a capped agent session when there is work."
 heading: "Heartbeat"
 linkTitle: "Heartbeat"
 author: "Orlando O'Neill"
@@ -17,18 +17,18 @@ hideMeta: true
 madeBy: "setup-share"
 ---
 
-<div class="post-description">Adds, changes, pauses, or removes scheduled jobs on a Mac scheduler that runs a free check first, then a capped agent session if there is work.</div>
+<div class="post-description">Adds, changes, pauses, or removes scheduled jobs on a Mac, each a free check followed by a capped agent session when there is work.</div>
 
-<p class="ai-setup-label">Written by AI from Orlando's setup. Last updated <time datetime="2026-11-27">2026-11-27</time>. Also changed: <time datetime="2026-11-22">2026-11-22</time>. <a href="/ai-setup/#how-this-section-is-made">How this is made</a>.</p>
+<p class="ai-setup-label">Written by AI from Orlando's setup. Last updated <time datetime="2026-12-04">2026-12-04</time>. Also changed: <time datetime="2026-11-27">2026-11-27</time>, <time datetime="2026-11-22">2026-11-22</time>. <a href="/ai-setup/#how-this-section-is-made">How this is made</a>.</p>
 
 <section class="facts facts-skill">
 
 <div class="facts-head"><span class="tag tag-skill">Skill</span><span class="facts-cmd"><code>/heartbeat</code></span></div>
 
-- **What it is:** Heartbeat jobs is a Claude Code skill that adds, changes, pauses, and removes the scheduled jobs of a Mac scheduler.
+- **What it is:** Heartbeat is a Claude Code skill that manages the jobs on a Mac scheduler, where each job runs a free check and then a capped agent session if there is work.
 - **How it starts:** You type <code>&#47;heartbeat</code>. Claude can also pick it up when it fits.
 - **Where the file goes:** <code>&#126;&#47;&#46;claude&#47;skills&#47;heartbeat&#47;SKILL&#46;md</code>
-- **Needs:** the heartbeat scheduler, Rex, and macOS
+- **Needs:** Rex and macOS
 
 <div class="works">
 
@@ -46,14 +46,14 @@ madeBy: "setup-share"
 
 <a href="#skill-md">Link to this file</a>
 
-The skill's instructions for managing scheduled jobs on the heartbeat, covering how to see what jobs exist, write a new job file, and change, pause, or remove a job.
+The instructions for adding, changing, pausing, and removing the jobs of a Mac scheduler, and for checking what jobs exist and whether they work.
 
 <figure class="code">
-<div class="code-bar"><span class="code-name">SKILL.md</span><span class="code-meta">Markdown · 80 lines</span><button type="button" class="ai-setup-copy copy" hidden>Copy</button></div>
+<div class="code-bar"><span class="code-name">SKILL.md</span><span class="code-meta">Markdown · 81 lines</span><button type="button" class="ai-setup-copy copy" hidden>Copy</button></div>
 
 <pre><code style="white-space: pre-wrap; word-break: normal; overflow-wrap: anywhere">---
 name: heartbeat
-description: Adds, changes, pauses or removes jobs on Orlando&#x27;s heartbeat, the scheduler on his Mac (a free check, then a capped agent session if there is work). Use when he asks for something to run on a schedule (&quot;every morning, check...&quot;, &quot;every 30 minutes, watch...&quot;), to change when a job runs, to pause or resume the heartbeat or one job, to watch another relay, or what jobs he has.
+description: Adds, changes, pauses or removes jobs on Orlando&#x27;s heartbeat, the scheduler on his Mac (a free check, then a capped agent session if there is work). Use when he asks for something to run on a schedule (&quot;every morning, check...&quot;, &quot;every 30 minutes, watch...&quot;), to change when a job runs, to pause or resume the heartbeat or one job, to keep the Mac awake or let it sleep, to watch another relay, or what jobs he has.
 ---
 
 # Heartbeat jobs
@@ -122,6 +122,7 @@ Never add anything that turns permission checks off. The heartbeat refuses it, a
 
 - **When it runs:** change `when:`. Applies at the next tick (within 30 minutes).
 - **Pause everything:** `heartbeat pause`; `heartbeat resume` restarts. Jobs that were due catch up once.
+- **Keep the Mac awake, or let it sleep:** `heartbeat keep-awake` says which is on; `heartbeat keep-awake on` or `off` switches it (Latido&#x27;s Keep awake / Let it sleep button does the same). On, the Mac doesn&#x27;t go to sleep by itself, paused or not, so jobs and the relay watchdog run while he&#x27;s away; the display still sleeps. Off saves power. Before switching it off, check no relay or long job needs the Mac overnight.
 - **Pause one job:** `enabled: no` in its file; `enabled: yes` turns it back on.
 - **A job that paused itself** after three failures in a row (a working run ends the row, and so does a check finding no work, unless a run in the row failed): say why (`heartbeat log --job <span class="ph">&lt;name&gt;</span>`), then `heartbeat resume <span class="ph">&lt;name&gt;</span>` once he agrees.
 - **Remove a job:** with his yes, `trash` its file (and its check, if nothing else uses it).

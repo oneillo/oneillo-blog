@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 1491" width="360" height="1491" class="dark" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 1463" width="360" height="1463" class="dark" role="img" aria-labelledby="t d">
 <title id="t">How Orlando&#x27;s AI setup fits together.</title>
-<desc id="d">Orlando chats with a Claude Code session from the Mac or his phone. Orlando uses his apps: Corillo (review documents with an agent), Brega (a to-do list shared with agents), Pregón (publish a post), and Latido (a window onto the heartbeat). Corillo and Brega pass comments, edits, and tasks to a session and back. While Orlando is away, the Heartbeat (jobs on a timer) and the Relay (a roadmap, one fresh session per batch) start sessions. A session reads the rules at the start: global, workspace, and project. Settings and hooks check each step a session takes. A session can use 11 skills: close-shop, save-session, process-feedback, tune-setup, connect, publish-setup, podcast, relay, heartbeat, rex, and evals. A session can work as one of 3 custom agents: writer, trainer, and financial advisor. A session reads and writes the files on the Mac: the knowledge base (an Obsidian vault), projects (by area, in dated folders), tools (finished and reusable), and scratch (throwaway files). The files are kept under local version history and backed up to the cloud. How the setup improves: Orlando&#x27;s corrections are saved as feedback memories. A tune-up with the process-feedback and tune-setup skills turns them into proposed changes. Checks show that a change is no worse before it goes in: Evals (the eval tool: agents, models, and instruction files) and skill picking (Claude Code&#x27;s built-in plugin eval: whether each skill gets picked when it should). With Orlando&#x27;s OK, the changes go into the rules, skills, and agents.</desc>
+<desc id="d">Orlando chats with a Claude Code session from the Mac or his phone. Orlando uses his apps: Corillo (review documents with an agent), Brega (a to-do list shared with agents), and Pregón (publish a post). Corillo and Brega pass comments, edits, and tasks to a session and back. While Orlando is away, the Heartbeat (jobs on a timer) and the Relay (a roadmap, one fresh session per batch) start sessions. A session reads the rules at the start: global, workspace, and project. Settings and hooks check each step a session takes. A session can use 11 skills: close-shop, save-session, process-feedback, tune-setup, connect, publish-setup, podcast, relay, heartbeat, rex, and evals. A session can work as one of 3 custom agents: writer, trainer, and financial advisor. A session reads and writes the files on the Mac: the knowledge base (an Obsidian vault), projects (by area, in dated folders), tools (finished and reusable), and scratch (throwaway files). The files are kept under local version history and backed up to the cloud. How the setup improves: Orlando&#x27;s corrections are saved as feedback memories. A tune-up with the process-feedback and tune-setup skills turns them into proposed changes. Checks show that a change is no worse before it goes in: Evals (the eval tool: agents, models, and instruction files) and skill picking (Claude Code&#x27;s built-in plugin eval: whether each skill gets picked when it should). With Orlando&#x27;s OK, the changes go into the rules, skills, and agents.</desc>
 <style>
 .light{--card:#fff;--ink:#1e1e1e;--soft:#6c6c6c;--line:#d0d0d0;--hair:#e6e6e6;--slate:#4F6D7A;--slate-ink:#36505B;--slate-tint:#DCE6EA;--on:#fff;--coral:#CC7354;--coral-ink:#8A3F2A;--coral-tint:#F6DDD3}
 .dark{--card:#2e2e33;--ink:#dadadb;--soft:#9b9c9d;--line:#55565a;--hair:#3c3d41;--slate:#84A6B5;--slate-ink:#A9C6D3;--slate-tint:#2C3C43;--on:#142024;--coral:#D58868;--coral-ink:#EBA48D;--coral-tint:#4A2E25}
@@ -49,7 +49,7 @@ text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Oxygen,Ubunt
 </defs>
 
 <!-- the owner, and his two ways in -->
-<path class="l-coral" d="M180 52V485" marker-end="url(#a-coral)"/>
+<path class="l-coral" d="M180 52V457" marker-end="url(#a-coral)"/>
 <path class="l-coral" d="M156 28H95a12 12 0 0 0-12 12V73" marker-end="url(#a-coral)"/>
 <circle cx="180" cy="28" r="23" fill="var(--coral)"/>
 <use href="#i-person" class="icon c-on" x="167" y="14" width="26" height="26"/>
@@ -58,7 +58,7 @@ text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Oxygen,Ubunt
 <text x="120" y="20" class="t-coral mid">uses</text>
 
 <!-- his apps -->
-<rect class="card" id="box-apps" x="1" y="80" width="165" height="318" rx="14"/>
+<rect class="card" id="box-apps" x="1" y="80" width="165" height="257" rx="14"/>
 <text x="14" y="104" class="cap t-coral">His apps</text>
 <g transform="translate(14 120)">
 <rect class="hit" id="box-app-corillo" x="-4" y="-4" width="140" height="70" fill="none"/>
@@ -78,12 +78,6 @@ text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Oxygen,Ubunt
 <text x="28" y="14" class="name">Pregón</text>
 <text transform="translate(28 30)"><tspan x="0" dy="0">publish a post</tspan></text>
 </g>
-<g transform="translate(14 331)">
-<rect class="hit" id="box-app-latido" x="-4" y="-4" width="140" height="56" fill="none"/>
-<use href="#i-window" class="icon c-coral" width="20" height="20"/>
-<text x="28" y="14" class="name">Latido</text>
-<text transform="translate(28 30)"><tspan x="0" dy="0">a window onto</tspan><tspan x="0" dy="14">the heartbeat</tspan></text>
-</g>
 
 <!-- while he is away -->
 <rect class="card" x="194" y="80" width="165" height="182" rx="14"/>
@@ -101,14 +95,14 @@ text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Oxygen,Ubunt
 <text transform="translate(28 30)"><tspan x="0" dy="0">a roadmap, one</tspan><tspan x="0" dy="14">fresh session</tspan><tspan x="0" dy="14">per batch</tspan></text>
 </g>
 
-<path class="l-coral" d="M83 406V450" marker-start="url(#a-coral)" marker-end="url(#a-coral)"/>
-<text transform="translate(94 419)" class="t-coral"><tspan x="0" dy="0">comments,</tspan><tspan x="0" dy="14">edits,</tspan><tspan x="0" dy="14">and tasks</tspan></text>
-<path class="l-slate" d="M277 270V450" marker-end="url(#a-slate)"/>
-<text transform="translate(288 356)" class="t-slate"><tspan x="0" dy="0">start</tspan><tspan x="0" dy="15">sessions</tspan></text>
-<text x="189" y="438" class="t-coral">chats</text>
+<path class="l-coral" d="M83 345V422" marker-start="url(#a-coral)" marker-end="url(#a-coral)"/>
+<text transform="translate(94 391)" class="t-coral"><tspan x="0" dy="0">comments,</tspan><tspan x="0" dy="14">edits,</tspan><tspan x="0" dy="14">and tasks</tspan></text>
+<path class="l-slate" d="M277 270V422" marker-end="url(#a-slate)"/>
+<text transform="translate(288 342)" class="t-slate"><tspan x="0" dy="0">start</tspan><tspan x="0" dy="15">sessions</tspan></text>
+<text x="189" y="410" class="t-coral">chats</text>
 
 <!-- Claude Code: placed below the taller card -->
-<g transform="translate(0 458)">
+<g transform="translate(0 430)">
 <rect x="0" y="0" width="360" height="753" rx="18" fill="var(--slate-tint)"/>
 <text x="16" y="25" class="name t-slate">Claude Code</text>
 <rect x="95" y="33" width="170" height="48" rx="24" fill="var(--slate)"/>
@@ -200,11 +194,11 @@ text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Oxygen,Ubunt
 </g>
 </g>
 
-<path class="l-slate" d="M180 1219V1247" marker-start="url(#a-slate)" marker-end="url(#a-slate)"/>
-<text x="192" y="1238" class="t-slate">reads and writes</text>
+<path class="l-slate" d="M180 1191V1219" marker-start="url(#a-slate)" marker-end="url(#a-slate)"/>
+<text x="192" y="1210" class="t-slate">reads and writes</text>
 
 <!-- files -->
-<g transform="translate(0 1255)">
+<g transform="translate(0 1227)">
 <rect class="card" id="box-files" x="1" y="0" width="358" height="232" rx="14"/>
 <text x="16" y="25" class="cap">Files on the Mac</text>
 <g transform="translate(16 42)">

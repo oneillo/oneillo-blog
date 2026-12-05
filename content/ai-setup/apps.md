@@ -1,7 +1,7 @@
 ---
 title: "Apps: the apps around Orlando's Claude Code sessions"
 date: 2026-11-22
-lastmod: 2026-11-27
+lastmod: 2026-12-04
 summary: "AI-written: the apps around Orlando's AI sessions, each described in a few lines."
 heading: "Apps"
 linkTitle: "Apps"
@@ -19,7 +19,7 @@ madeBy: "setup-share"
 
 <div class="post-description">The apps around Orlando's AI sessions, each described in a few lines.</div>
 
-<p class="ai-setup-label">Written by AI from Orlando's setup. Last updated <time datetime="2026-11-27">2026-11-27</time>. Also changed: <time datetime="2026-11-22">2026-11-22</time>. <a href="/ai-setup/#how-this-section-is-made">How this is made</a>.</p>
+<p class="ai-setup-label">Written by AI from Orlando's setup. Last updated <time datetime="2026-12-04">2026-12-04</time>. Also changed: <time datetime="2026-11-27">2026-11-27</time>, <time datetime="2026-11-22">2026-11-22</time>. <a href="/ai-setup/#how-this-section-is-made">How this is made</a>.</p>
 
 The apps around Orlando's sessions. Each one is described here, not shared as text. When an app goes public, its section links to it.
 
@@ -33,7 +33,7 @@ Public: <a href="https://github.com/oneillo/corillo" target="_blank" rel="noopen
 
 Keeps your tasks in a small Mac to-do app, and lets Claude Code sessions read, add, and finish them.
 
-Not public yet.
+Public: <a href="https://github.com/oneillo/brega" target="_blank" rel="noopener">its code</a>.
 
 ## Pregón {#pregon}
 
@@ -43,17 +43,11 @@ Not public yet.
 
 ## The heartbeat {#heartbeat}
 
-Runs AI agent jobs on a Mac on a timer, starting a Claude Code session only when a free check finds work to do.
+Runs AI agent jobs on a Mac on a timer, and shows what each job did, with a menu of jobs, recent runs, and any problems.
 
 Not public yet.
 
 Its skill has its own page: <a href="/ai-setup/skills/heartbeat/">Heartbeat</a>.
-
-## Latido {#latido}
-
-Shows what the heartbeat is doing: its jobs, when they run, how each run ended, and whether anything is wrong.
-
-Not public yet.
 
 ## The relay {#relay}
 

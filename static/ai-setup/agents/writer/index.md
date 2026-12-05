@@ -17,7 +17,6 @@ Co-drafts and edits blog, newsletter, and career writing in the owner's voice, f
   Taken out for privacy: 2 paths, 2 dates, and 1 folder name.
 
 **Works with:**
-- **Called by:** [Workspace rules](https://oneillo.com/ai-setup/rules/workspace/).
 - **Also mentions:** [Corillo](https://oneillo.com/ai-setup/apps/#corillo) and [Pregón](https://oneillo.com/ai-setup/apps/#pregon).
 
 ## The agent file (`writer.md`)

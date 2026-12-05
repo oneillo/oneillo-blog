@@ -18,7 +18,7 @@ Researches current Anthropic guidance, then proposes improvements to the agents,
 
 **Works with:**
 - **Calls:** [Evals](https://oneillo.com/ai-setup/skills/evals/) and [Process feedback](https://oneillo.com/ai-setup/skills/process-feedback/).
-- **Called by:** [Process feedback](https://oneillo.com/ai-setup/skills/process-feedback/) and [Workspace rules](https://oneillo.com/ai-setup/rules/workspace/).
+- **Called by:** [Process feedback](https://oneillo.com/ai-setup/skills/process-feedback/).
 - **Also mentions:** [Save session](https://oneillo.com/ai-setup/skills/save-session/).
 
 ## The skill file (`SKILL.md`)

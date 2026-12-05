@@ -15,9 +15,6 @@ Ends a working session in order: saves project context, checks corrections are i
 - **Needs:** git and uv
 - **Taken out for privacy:** 1 list of permissions, 2 paths, and 1 detail of how history is kept.
 
-**Works with:**
-- **Called by:** [Workspace rules](https://oneillo.com/ai-setup/rules/workspace/).
-
 ## The skill file (`SKILL.md`)
 
 The main file of the skill. It sets out the three steps run at the end of a session: save project context, check that corrections are in memory, and commit the session's changes.

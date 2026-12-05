@@ -1,8 +1,8 @@
 ---
 title: "Save session: a Claude Code skill that saves project context for the next session"
 date: 2026-11-22
-lastmod: 2026-11-27
-summary: "AI-written: Saves a project's goal, decisions, and next steps at the end of a session so the next session can pick up where this one left off."
+lastmod: 2026-12-04
+summary: "AI-written: Saves a project's context at the end of a session so the next session can pick up where this one left off."
 heading: "Save session"
 linkTitle: "Save session"
 author: "Orlando O'Neill"
@@ -17,25 +17,22 @@ hideMeta: true
 madeBy: "setup-share"
 ---
 
-<div class="post-description">Saves a project's goal, decisions, and next steps at the end of a session so the next session can pick up where this one left off.</div>
+<div class="post-description">Saves a project's context at the end of a session so the next session can pick up where this one left off.</div>
 
-<p class="ai-setup-label">Written by AI from Orlando's setup. Last updated <time datetime="2026-11-27">2026-11-27</time>. Also changed: <time datetime="2026-11-22">2026-11-22</time>. <a href="/ai-setup/#how-this-section-is-made">How this is made</a>.</p>
+<p class="ai-setup-label">Written by AI from Orlando's setup. Last updated <time datetime="2026-12-04">2026-12-04</time>. Also changed: <time datetime="2026-11-27">2026-11-27</time>, <time datetime="2026-11-22">2026-11-22</time>. <a href="/ai-setup/#how-this-section-is-made">How this is made</a>.</p>
 
 <section class="facts facts-skill">
 
 <div class="facts-head"><span class="tag tag-skill">Skill</span><span class="facts-cmd"><code>/save-session</code></span></div>
 
-- **What it is:** Save session is a Claude Code skill that saves a project's context file at the end of a working session so the next session can continue.
+- **What it is:** Save session is a Claude Code skill that writes a project's goal, constraints, current state, decisions, and next steps to a context file.
 - **How it starts:** You type <code>&#47;save&#45;session</code>. Claude doesn't start it by itself.
 - **Where the file goes:** <code>&#126;&#47;&#46;claude&#47;skills&#47;save&#45;session&#47;SKILL&#46;md</code>
 - **Needs:** Nothing extra
-- **To make it yours:** Put your own values where you see <code>&#60;project&#45;folder&#62;</code>.
-  Taken out for privacy: 1 private project folder name.
 
 <div class="works">
 
 **Works with:**
-- **Called by:** <a href="/ai-setup/rules/workspace/">Workspace rules</a>.
 - **Also mentions:** <a href="/ai-setup/skills/close-shop/">Close shop</a>.
 
 </div>
@@ -48,7 +45,7 @@ madeBy: "setup-share"
 
 <a href="#skill-md">Link to this file</a>
 
-The instructions Claude follows to write or update a project's context file, with its structure and the rules for keeping it short and accurate.
+The skill's instructions for writing or updating a project's context file at the end of a working session, so a later session can continue the work.
 
 <figure class="code">
 <div class="code-bar"><span class="code-name">SKILL.md</span><span class="code-meta">Markdown · 51 lines</span><button type="button" class="ai-setup-copy copy" hidden>Copy</button></div>
@@ -66,7 +63,7 @@ Review the full conversation and save a context file so a future session can pic
 
 ## Project folder
 
-The root of the project worked on this session (e.g. `~/ai/projects/<span class="ph">&lt;area&gt;</span>/<span class="ph">&lt;project-folder&gt;</span>/`, `~/ai/tools/<span class="ph">&lt;tool&gt;</span>/`). Judge from files read, edited or created, the working directory and directory changes, and project names or folders the user mentioned. If unsure, ask before proceeding.
+The root of the project worked on this session (e.g. `~/ai/projects/<span class="ph">&lt;area&gt;</span>/yyyymmdd-slug/`, `~/ai/tools/<span class="ph">&lt;tool&gt;</span>/`). Judge from files read, edited or created, the working directory and directory changes, and project names or folders the user mentioned. If unsure, ask before proceeding.
 
 ## Write context.md
 
@@ -89,7 +86,7 @@ last-updated: [YYYY-MM-DD]
 [What exists now. What was accomplished in the most recent session.]
 
 ## Key Decisions
-[Important choices made and their reasoning. Accumulate these across sessions. Don&#x27;t discard prior decisions unless they&#x27;ve been reversed.]
+[Orlando&#x27;s choices and their reasoning. Accumulate these across sessions. Don&#x27;t discard prior decisions unless they&#x27;ve been reversed. An agent&#x27;s own reversible calls go in the project&#x27;s `decisions.md`, not here.]
 
 ## Next Steps
 [What to pick up next time, in priority order.]

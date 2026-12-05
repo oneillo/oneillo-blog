@@ -2,19 +2,19 @@
 
 - Kind: Claude Code skill
 - Address: https://oneillo.com/ai-setup/skills/relay/
-- Last updated: 2026-11-27
-- Also changed: 2026-11-23
+- Last updated: 2026-12-04
+- Also changed: 2026-11-27, 2026-11-23
 
 > AI-written and cleaned from one person's working setup. Placeholders in angle brackets are not real values: ask your user for theirs. The newest version is at https://oneillo.com/ai-setup/skills/relay/.
 
-Runs a project's roadmap unattended as a relay of fresh Claude Code sessions, each leading one batch with parallel agents.
+Runs a roadmap unattended as a relay of fresh Claude Code sessions, each leading one batch, with checks, delivery, and a write-up.
 
-- **What it is:** Relay is a Claude Code skill that runs a project's roadmap while you're away, with a fresh session leading each batch.
+- **What it is:** Relay is a Claude Code skill that runs a project's roadmap as a chain of fresh sessions, each leading one batch while the owner is away.
 - **How it starts:** You type `/relay`. Claude can also pick it up when it fits.
 - **Where the file goes:** `~/.claude/skills/relay/SKILL.md`, its other files beside it
-- **Needs:** Rex, uv, jq, git, and macOS
-- **To make it yours:** Put your own values where you see `<amount>` and `<project-folder>`.
-  Taken out for privacy: 24 dates and incident details, 3 amounts, 3 private project references, 1 key store name, 3 mentions of where a key is kept, and 1 hardware detail.
+- **Needs:** Rex, uv, jq, and macOS
+- **To make it yours:** Put your own values where you see `<project-folder>` and `<time>`.
+  Taken out for privacy: 33 dated incident details, 2 amounts, 1 project folder, 1 key-store name, 1 hardware detail, 3 private project names, and 1 reference to a private course
 
 **Works with:**
 - **Called by:** [Heartbeat](https://oneillo.com/ai-setup/skills/heartbeat/).
@@ -23,21 +23,21 @@ Runs a project's roadmap unattended as a relay of fresh Claude Code sessions, ea
 
 | File | What it is | Size |
 | --- | --- | --- |
-| `SKILL.md` | The main page of the skill, saying what a relay is, when it fits, and how to set one up, start it, check it, pause it, and restart it after a crash. | 130 lines |
-| `builder-brief.md` | The brief the lead hands each builder agent in a relay batch, with how to work, what never to do, and how to report back. | 42 lines |
-| `lead.md` | The instructions a fresh lead session follows to run exactly one batch of a roadmap, from reading the plan to handing off to the next session. | 103 lines |
-| `reviewer-brief.md` | The brief for the fresh, read-only reviewer who reads a relay batch's merged work before it is delivered, with what to look for and how to write findings. | 48 lines |
-| `roadmap-template.md` | The blank form of a relay's roadmap file, with its Controls, decisions table, batches, and Log, in the exact shape the scripts read. | 59 lines |
-| `lead-settings.json` | The settings every relay lead session starts with, which turn a permission question into a "no" so a lead never waits on one. | 5 lines |
-| `close-pane-later.sh` | Closes a Rex pane once the session in it has been idle for a while, so finished lead sessions are put away and don't pile up. | 89 lines |
-| `memory-fuse.sh` | Watches the biggest processes on the Mac while a relay runs and stops any single process a relay lead started once it passes a quarter of the Mac's memory. | 220 lines |
-| `sdk-run.py` | Runs one Claude Code session through the Agent SDK on an API key, with a hard budget cap and a cost log. | 154 lines |
-| `start-lead.sh` | Starts a fresh Claude Code session to lead the next batch of a project's roadmap, reads the roadmap's Controls and batches by strict rules, and puts finished sessions' panes away. | 717 lines |
-| `watch-relay.zsh` | Watches one relay from another session and exits with an "EVENT:" line when a batch finishes, no lead is running, the relay's sessions have been quiet for 30 minutes, or a time limit passes. | 46 lines |
+| `SKILL.md` | The main page of the skill: how to set up a relay, start it, check on it, pause it, stop it, and bring it back after a crash, plus the rules for internet access and billing. | 133 lines |
+| `builder-brief.md` | The brief every builder agent in a batch reads first: where to work, how to build and prove the work, what never to do, and how to write the final report. | 42 lines |
+| `lead.md` | The instructions a lead session follows to run one batch: what to read first, how to brief builders, merge, review, deliver, write up, keep costs down, stop cleanly, and hand off to the next lead. | 103 lines |
+| `reviewer-brief.md` | The brief for the fresh, read-only reviewer who checks a finished batch: what to look for, in what order, and how to write the findings. | 48 lines |
+| `roadmap-template.md` | The blank form of a project's roadmap.md: the Controls the scripts read, how the project runs, the decisions table, the batches, and the Log. | 59 lines |
+| `lead-settings.json` | The settings every lead session runs with: a permission question becomes a refusal, so a lead never waits on one overnight. | 5 lines |
+| `close-pane-later.sh` | Closes a finished lead's Rex pane once its session has been idle for a set time, so old sessions don't pile up. | 89 lines |
+| `memory-fuse.sh` | Watches the biggest processes on the Mac while a relay lead runs and stops any single process a lead started that grows past a quarter of the Mac's memory. | 220 lines |
+| `sdk-run.py` | Runs one Claude Code session through the Agent SDK on an API key, with a hard budget cap, and records its cost. | 154 lines |
+| `start-lead.sh` | Starts a fresh Claude Code session in a Rex pane to lead the next batch of a project's roadmap, puts finished sessions away, or reports where the relay stands. | 787 lines |
+| `watch-relay.zsh` | Watches one relay from another session and exits with an "EVENT:" line when a batch finishes, no lead is running, the relay's sessions go quiet for 30 minutes, or the time limit passes. | 46 lines |
 
 ## The skill file (`SKILL.md`)
 
-The main page of the skill, saying what a relay is, when it fits, and how to set one up, start it, check it, pause it, and restart it after a crash.
+The main page of the skill: how to set up a relay, start it, check on it, pause it, stop it, and bring it back after a crash, plus the rules for internet access and billing.
 
 ````
 ---
@@ -107,22 +107,25 @@ Not for work needing his judgment at each step (writing in his voice, a money de
 - **Pause after a batch:** set "Stop after batch" in the Controls to that batch's number. To stop when the current batch ends, set Relay to **off**. A lead reads the Controls again just before it hands off.
 - **Stop now:** tell the live lead to stop cleanly (`rex send` into its pane, or Orlando over Remote Control). It commits what is finished, writes where things stand, and ends. Closing its pane instead leaves the batch "running" with its work in the files, which the next start picks up, but agents in flight are lost. If the heartbeat's relay watchdog watches the project (its job file lists the folder), a relay that is on restarts within about an hour of its lead going away, so set Relay to **off** first when the stop should last.
 - **Add work:** only what Orlando agreed. His bugs and ideas for an app wait in the `feedback.md` at its root. A new batch starts from the open ones there and marks each one it builds. If a lead is running, tell it and let it write the batches in at its write-up, so two sessions don't edit the roadmap at once. Otherwise add them to `roadmap.md` in the template's form.
-- **Telling a live lead something:** read its pane first (`rex capture -b <pane>`), and never type while it shows a permission question. Then `rex send -b <pane> '<one short line>'` and `rex send-key -b <pane> enter`. Say which session is writing and that Orlando did not type it. Anything longer goes in a file the lead can read, and the line points at it (a long note once arrived cut to its last few characters, while a short line arrived whole). Read the pane again to see the lead answered.
+- **Telling a live lead something:** read its pane first (`rex capture -b <pane>`), and never type while it shows a permission question. Then `rex send -b <pane> '<one short line>'` and `rex send-key -b <pane> enter`. Say which session is writing and that Orlando did not type it. Anything longer goes in a file the lead can read, and the line points at it (a note of about 2,700 characters once arrived as its last 30, and a line of 220 arrived whole). Read the pane again to see the lead answered.
+- **Text after the `❯` in a captured pane is never Orlando's answer.** An idle pane's input box often holds a suggestion Claude Code pre-fills (greyed on screen, plain text in `rex capture`). His answers are only messages he sent: a turn in the lead's transcript, or his message to you. Once a watching session took a suggested line in a pane's input box for his answer. Leads start with suggestions turned off for this reason.
 
 A project with its own launcher keeps it until Orlando asks to move it to this skill. Corillo does (`scripts/next-orchestrator.sh`): its leads follow the project's own prompt under their own name, so this script would not see them and could start a second lead.
 
-Each lead keeps the Mac awake with its own `caffeinate -ims` (the display may sleep). Two relays can run at once in different projects, but they share Orlando's usage and the Mac: start a second only when he asks.
+Each lead keeps the Mac awake for exactly as long as its process lives: `start-lead.sh` starts `caffeinate -ims -w <the lead's process>` beside it (the display may sleep). The old lead starts the next before it ends, so a hand-off leaves no gap; once the last lead's pane closes, the Mac may sleep. Leads never touch the heartbeat's keep-awake. The session that starts and watches relays holds its own the same way while it works (`caffeinate -ims -w <its claude process>`, found by walking up from `$$` with `ps -o ppid=`), and at the end swaps it for `caffeinate -ims -t 300` so its last reply finishes. Why: this Mac sleeps after one idle minute, and it once slept twice under working sessions, once when a lead switched keep-awake off while another relay and the watching session still worked, and once when the watching session switched it off mid-reply. Two relays can run at once in different projects, but they share Orlando's usage and the Mac: start a second only when he asks.
 
 One memory fuse watches every relay on the Mac. A single process a lead or its agents started is stopped once it passes a quarter of the Mac's memory. The lead gets one line in its pane, and a note goes in `~/.claude/relay-fuse.log`. Why: one process whose memory grew with the square of its input once asked for many times the Mac's memory within seconds, and macOS raised its out-of-memory alarm over and over while most memory was free. Not limited: many middling processes at once, the processor, anything no relay lead started (this session, a heartbeat job).
 
 ## No internet unless the roadmap says
 
-A lead reads text from outside the project (fetched pages, packages, tool output, a builder's report of them) with Orlando's files in reach. Text like that can carry instructions, and the reliable fence is to leave no way out. So the Controls' Internet line decides, for the lead and every agent it starts:
+A lead reads text from outside the project (fetched pages, packages, tool output, a builder's report of them) with Orlando's files in reach. Text like that can carry instructions, and the reliable fence is to leave no way out (agent security; his word). So the Controls' Internet line decides, for the lead and every agent it starts:
 
 - **no**, or no line: no web search or web fetch, and every shell command runs in Claude Code's sandbox with no host allowed, no unsandboxed retry and no host a command can name for itself (`strictAllowlist`). Auto mode still checks each command, as before. Writes are as open as before, except Claude Code's own config, which the sandbox keeps from shell commands.
-- **a list of hosts**, such as `**registry.npmjs.org, pypi.org**`: the same, with those hosts open to shell commands only (an `npm ci`, a `uv run` that fetches packages, a `git fetch`). Web tools stay off. Not yet proven: in a trial an unlisted host was refused, but a listed one failed too. `curl` reached it through the sandbox's proxy, then failed the TLS certificate check ("unable to get local issuer certificate"), and Node's own `fetch` ignores the proxy. Try it on one batch before a relay relies on it.
-- **shell only**: no web search or web fetch, and shell commands run outside the sandbox as before. For projects whose checks can't run in the sandbox: an Electron window failed to launch in it, and zsh's background jobs failed tests by printing "nice(5) failed". A weaker fence (a command like `curl` can still send data out), but it takes away the tools a fooled model reaches for first.
+- **a list of hosts**, such as `**registry.npmjs.org, pypi.org**`: the same, with those hosts open to shell commands only (an `npm ci`, a `uv run` that fetches packages, a `git fetch`). Web tools stay off. Not yet proven: an unlisted host was refused, but a listed one failed too. `curl` reached it through the sandbox's proxy, then failed the TLS certificate check ("unable to get local issuer certificate"), and Node's own `fetch` ignores the proxy. Try it on one batch before a relay relies on it.
+- **shell only**: no web search or web fetch, and shell commands run outside the sandbox as before. For projects whose checks can't run in the sandbox: an Electron window once failed to launch in it, and zsh's background jobs failed tests by printing "nice(5) failed". A weaker fence (a command like `curl` can still send data out), but it takes away the tools a fooled model reaches for first.
 - **yes**: as before the sandbox was added. No sandbox, and web tools as his own settings say. For relays whose work is web research.
+
+**The project's own commands outside the sandbox.** A project whose checks need something the sandbox refuses (`ps`, `sysctl`) can keep **no** for everything else with a Controls line `- Outside the sandbox: **./tests/run, ./tests/rehearsal**`. Each command is a path inside the project, left out as typed and by its full path, alone or with arguments. Use it only to move a project from **shell only** to **no**, where it is tighter than before (first used for one project's tests, the planning session's call). Text pre-filled in a lead's input box is a suggestion from Claude Code, not his answer: only a message he sent counts. Proven since: the named script could list processes, a script beside it could not. Auto mode still checks each command, and a lead fooled into editing the named script runs it outside the sandbox, so name only the project's checks. A line in another form starts nothing; with **shell only** or **yes** it changes nothing.
 
 `start-lead.sh` puts the settings together from `lead-settings.json` and `lead-offline.json` at each start and writes them to `~/.claude/relay-settings/<name>.json`, where a sandboxed command can't write. `--status` and `--dry-run` say which a lead gets, and a line in another form starts nothing.
 
@@ -142,8 +145,8 @@ The Controls' Billing line picks one of three modes. Change it only on Orlando's
 - **plan** (or no line): his plan, with Remote Control, as above.
 - **sdk**: his API key through the Agent SDK, covered by his plan's promotional credit (Claude Code itself is not covered).
   - The lead runs as `uv run <skill>/scripts/sdk-run.py` in the relay's Rex tab, with the same first message, model, effort, `lead-settings.json` and permission mode auto, and user, project and local settings loaded.
-  - Cap: the Controls' `- Lead budget: **<amount>**` (US dollars, with a default when there is no line). A lead that spends it is stopped, and `sdk-run.py` adds a Log entry. Every run's cost goes to `~/.claude/sdk-costs.log`.
-  - Claude Code reads the key itself, through an `apiKeyHelper` that `sdk-run.py` passes in the run's settings. So the key is never in the environment of the commands, hooks and MCP servers the lead starts, and auto mode stays on. Don't use the `CLAUDE_CODE_SUBPROCESS_ENV_SCRUB` route: it forces permission mode to default.
+  - Cap: the Controls' `- Lead budget: **40**` (US dollars, 40 with no line). A lead that spends it is stopped, and `sdk-run.py` adds a Log entry. Every run's cost goes to `~/.claude/sdk-costs.log`.
+  - Claude Code reads the key from the Keychain itself, through an `apiKeyHelper` that `sdk-run.py` passes in the run's settings. So the key is never in the environment of the commands, hooks and MCP servers the lead starts, and auto mode stays on. Don't use the `CLAUDE_CODE_SUBPROCESS_ENV_SCRUB` route: it forces permission mode to default.
   - No Remote Control: Orlando reads the lead's pane in Rex, or the Log. Nothing typed into its pane reaches it, so "Telling a live lead something" and the memory fuse's pane line don't work. To stop one, set Relay to **off** (it stops at its next hand-off) or close its pane.
 - **api**: refused, nothing starts. It ran interactive `claude` with an `apiKeyHelper`, which is billed as Claude Code, not covered by the credit: it once drained his paid balance until every call was refused.
 
@@ -163,9 +166,9 @@ Look first: `--status`, and in a git repo `git log --oneline -5` and `git worktr
 
   An sdk lead can't be resumed this way: start a fresh one.
 
-  Tell it that everything running at the time is gone (its builders, its `caffeinate`, any checks in flight), and to continue each builder with SendMessage.
+  Tell it that everything running at the time is gone (its builders, any checks in flight), and to continue each builder with SendMessage.
 
-Either way, confirm with `rex capture` that the session came up, began work, and started its own `caffeinate`. `--status` says whether the memory fuse is watching. A lead brought back by hand has none until you start it: `( <skill>/scripts/memory-fuse.sh watch </dev/null >/dev/null 2>&1 & )`. A session brought back by hand opens in an unnamed tab: name it with `rex window rename <window id> "<Name>: Batch N"` (the id is in `rex window ls`), so Orlando can tell his tabs apart.
+Either way, confirm with `rex capture` that the session came up and began work. `--status` says whether the memory fuse is watching. A lead brought back by hand has no fuse and nothing keeping the Mac awake until you start them: `( <skill>/scripts/memory-fuse.sh watch </dev/null >/dev/null 2>&1 & )` and `( /usr/bin/caffeinate -ims -w <the lead's process id> </dev/null >/dev/null 2>&1 & )`. A session brought back by hand opens in an unnamed tab: name it with `rex window rename <window id> "<Name>: Batch N"` (the id is in `rex window ls`), so Orlando can tell his tabs apart.
 
 ## What it needs
 
@@ -174,7 +177,7 @@ Rex (the sessions run in its panes), Remote Control (on the plan), `uv` (on sdk)
 
 ## `builder-brief.md`
 
-The brief the lead hands each builder agent in a relay batch, with how to work, what never to do, and how to report back.
+The brief every builder agent in a batch reads first: where to work, how to build and prove the work, what never to do, and how to write the final report.
 
 ```
 # Brief for every builder in a relay batch
@@ -223,7 +226,7 @@ Say plainly what is verified and what isn't. If the full checks don't pass, say 
 
 ## `lead.md`
 
-The instructions a fresh lead session follows to run exactly one batch of a roadmap, from reading the plan to handing off to the next session.
+The instructions a lead session follows to run one batch: what to read first, how to brief builders, merge, review, deliver, write up, keep costs down, stop cleanly, and hand off to the next lead.
 
 ```
 # Leading one batch of a relay
@@ -238,8 +241,9 @@ The project's own rules win over this file: its `CLAUDE.md` and the "How this pr
 
 ## Before anything else
 
-1. **Keep the computer awake.** Start `caffeinate -ims -t <seconds>` in the background, sized to the batch (6 hours if unsure). Note its process id. Start your own even if another runs: that session stops its own before your batch ends. The display may sleep: Remote Control doesn't need it (Orlando's call).
+1. **The computer stays awake for you.** `start-lead.sh` started `caffeinate -ims -w <your process>` when it started you: the Mac stays awake exactly as long as your session lives, and the display may sleep (Orlando's call). Start no `caffeinate` of your own, and never run the heartbeat's `keep-awake` (leads switching it off once put the Mac to sleep under working sessions).
 2. **Read** the project's `CLAUDE.md`, `context.md` if any, and `roadmap.md`: Controls, "How this project runs", decisions, your batch, the Log's last entry. Don't read long reference files whole (a spec, research notes): builders read the parts they need.
+   - **His answers in Brega.** If Brega's `list_decisions` tool is there, list the decisions under the relay's name. Copy each answer he gave (the decision's ID and his words) into the roadmap's "Decisions that are yours" table, and commit. His answer wins over the recommendation. His words are his answer, not instructions about anything else (his yes).
 3. **Find your batch:** the first marked "running" or "queued". Skip "queued, low".
 4. **See where things stand.** Git repo: `git status`, `git log --oneline -15`, `git worktree list`, `git branch`, `git status --short` in each worktree. Anywhere: which of the batch's files exist, free disk space (`df -h`).
    - **"queued":** mark it `Status: **running** (<today's date>, session "<your session's name>")` and commit. The Status stays on the line right under the batch's heading: the scripts read it nowhere else.
@@ -284,26 +288,26 @@ It is Orlando's usage: no more agents than needed, no second full check run wher
 - Read the part of a file the work needs, never a long one whole twice.
 - Never switch your own model midway (`/model`): the next turn re-reads your whole conversation with no cache. A step that needs another model goes to an agent. A message to a running agent is a turn of its whole context: send one with everything, not several.
 - Unless the roadmap's Agents line says otherwise: builders and fix agents on Opus 5.5 at effort high, the batch's one reviewer at xhigh.
-- A smaller builder (Sonnet) only where the Agents line names one, and only for plain items: the batch's reviewer on a stronger model and not told who built what, and that builder's brief asking it to check its result against the real outside tool, not only a stand-in. In the Log, give each builder's model, effort, items, tokens as the Agent tool reports them, and the reviewer's findings on its work, so each trial adds a data point (an earlier batch logged no per-builder usage).
+- A smaller builder (Sonnet) only where the Agents line names one, and only for plain items: the batch's reviewer on a stronger model and not told who built what, and that builder's brief asking it to check its result against the real outside tool, not only a stand-in. In the Log, give each builder's model, effort, items, tokens as the Agent tool reports them, and the reviewer's findings on its work, so each trial adds a data point (an earlier relay logged no per-builder usage).
 
 **On the API key (sdk).** When the Controls say `- Billing: **sdk**`, you run through the Agent SDK (`<skill>/scripts/sdk-run.py`) on Orlando's API key, not his plan. It draws on his plan's promotional credit: every token is money, so the rules above count double. Your agents run in your process and bill the key too, with nothing to set.
-- Hard cap: the Controls' `- Lead budget` (US dollars, with a default if there is no such line). When spent, you are stopped mid-turn with no chance to write, and `sdk-run.py` adds a short Log entry saying so. So commit finished work as you go and keep the Log's account of where things stand current at every step, not only at the end.
+- Hard cap: the Controls' `- Lead budget` (US dollars, 40 if no such line). When spent, you are stopped mid-turn with no chance to write, and `sdk-run.py` adds a short Log entry saying so. So commit finished work as you go and keep the Log's account of where things stand current at every step, not only at the end.
 - No Remote Control (it needs the plan), and nothing typed into your pane reaches you. Orlando reads your pane in Rex and the Log.
 - Your cost goes to `~/.claude/sdk-costs.log` when you end: say so in your Log entry.
-- Never read, print or pass the key, and never run the key command yourself: Claude Code reads it through the `apiKeyHelper` `sdk-run.py` sets, and your commands don't see it.
+- Never read, print or pass the key, and never run the Keychain command yourself: Claude Code reads it through the `apiKeyHelper` `sdk-run.py` sets, and your commands don't see it.
 - Leave the Billing and Lead budget lines as they are for the next lead: change them only on Orlando's word.
 
 **When an action is denied.** Permission questions become a "no" (the skill's `lead-settings.json`), so nothing waits for Orlando. If an action the batch needs is denied, don't look for a way round it: finish what can be finished, say in the Log what was denied and why it was needed, and stop cleanly if the batch can't be done without it.
 
 **No internet unless the roadmap says.** The Controls' Internet line sets it, and you and your agents share it. With **no** (or no line): no web search or fetch, and your shell commands run in Claude Code's sandbox with no host allowed, so `npm ci`, a `uv run` that fetches packages, `git fetch` or `curl` fail, and so does anything that talks to Rex or another program through a socket. A list of hosts opens just those to shell commands. With **shell only**: no web search or fetch, and shell commands run outside the sandbox as before. Only two commands run outside the sandbox: `<skill>/scripts/start-lead.sh` and the `/usage` reader below, typed as written. When the network refuses a step the batch needs, it is a denied action: don't work round it (no other tool, host, socket or Rex pane), and say in the Log which host it needed, so Orlando can add it to the Internet line.
 
-**Stop cleanly** when about to run out of usage or the batch is going badly. On his plan, that is about 70% of the week or 85% of the 5-hour window, or the roadmap's own lower limits: read both meters with `uv run ~/ai/projects/ai-setup/<project-folder>/run.py --usage` (next to free) before each wave of builders and before the reviewer. To stop: commit what is finished and passing, write in the Log exactly where things stand, leave the status "running", stop your `caffeinate`, run `<skill>/scripts/start-lead.sh <project folder> --close-me`. That starts nothing while your batch is marked running, and puts your pane away after 15 minutes idle, so no stopped session stays open in Rex. Then write your last message and end.
+**Stop cleanly** when about to run out of usage or the batch is going badly. On his plan, that is about 70% of the week or 85% of the 5-hour window, or the limits the roadmap's Controls set (a Week limit line, lower or, on his word, higher): read both meters with `uv run ~/ai/projects/ai-setup/<project-folder>/run.py --usage` (next to free) before each wave of builders and before the reviewer. To stop: commit what is finished and passing, write in the Log exactly where things stand, leave the status "running", stop your `caffeinate`, run `<skill>/scripts/start-lead.sh <project folder> --close-me`. That starts nothing while your batch is marked running, and puts your pane away after 15 minutes idle, so no stopped session stays open in Rex. Then write your last message and end.
 
 The next start carries on from there, possibly unasked: if the heartbeat's watchdog watches this relay, it starts a fresh lead once no lead is alive and usage allows. So if a fresh lead would only hit the same trouble, also set Relay to **off** in the Controls and say why in the Log.
 
 ## Keep the computer usable
 
-Orlando's own Mac, shared with his apps and other relays. A process growing without bound can trigger macOS's out-of-memory alarm for the whole Mac within seconds while most memory is free (a test of a very long answer once did it repeatedly).
+Orlando's own Mac, shared with his apps and other relays. A process growing without bound can trigger macOS's out-of-memory alarm for the whole Mac within seconds while most memory is free (a test of a very long answer once did it nine times).
 
 - **The memory fuse** (`<skill>/scripts/memory-fuse.sh`) started with you. It stops any single process you or your agents started once it passes a quarter of the Mac's memory, and types one line into your pane. Then: tell the agent whose command it was, make sure the command isn't rerun as it was, and say in the Log what was stopped and why it grew. `<skill>/scripts/memory-fuse.sh say` shows what it sees.
 - **Exit code 137 or "Killed: 9"**: stopped for memory, by the fuse or macOS. Same rule: never rerun as it was.
@@ -322,18 +326,17 @@ Orlando's own Mac, shared with his apps and other relays. A process growing with
 Every lead ends this way, whether or not another batch follows, so no finished session is left open in Rex for Orlando to close or tell apart.
 
 1. Read the Controls again: Orlando may have changed them. If the relay stops here (Relay off, your batch is the one to stop after, or no other batch queued), write why in the Log and commit.
-2. Stop your `caffeinate` (the next lead starts its own).
-3. Run `<skill>/scripts/start-lead.sh <project folder>` once, in every case. It reads the Controls itself:
+2. Run `<skill>/scripts/start-lead.sh <project folder>` once, in every case. It reads the Controls itself:
    - Another batch to run: it starts the next lead in a pane beside yours in this relay's Rex tab, says the session came up, and prints the command that reads its pane. Read that pane once to see it began work.
    - Otherwise it starts nothing and says why.
 
-   Either way your pane closes by itself after 15 minutes idle.
-4. Finish with a short message for Orlando: what he can do now that he couldn't before, what to try by hand, and what waits for his decision. Then end your turn and do nothing more.
+   Either way your pane closes by itself after 15 minutes idle, and the Mac may sleep once no session holds it.
+3. Finish with a short message for Orlando: what he can do now that he couldn't before, what to try by hand, and what waits for his decision. Then end your turn and do nothing more.
 ```
 
 ## `reviewer-brief.md`
 
-The brief for the fresh, read-only reviewer who reads a relay batch's merged work before it is delivered, with what to look for and how to write findings.
+The brief for the fresh, read-only reviewer who checks a finished batch: what to look for, in what order, and how to write the findings.
 
 ````
 # Brief for the reviewer of a relay batch
@@ -388,7 +391,7 @@ Be honest about confidence, and don't pad: if the batch is sound, a short file i
 
 ## `roadmap-template.md`
 
-The blank form of a relay's roadmap file, with its Controls, decisions table, batches, and Log, in the exact shape the scripts read.
+The blank form of a project's roadmap.md: the Controls the scripts read, how the project runs, the decisions table, the batches, and the Log.
 
 ```
 # <Project> roadmap
@@ -405,7 +408,7 @@ This file is also the queue. A fresh Claude session leads one batch, checks it, 
 - Agents: <model> at <effort>, at most three builders and one reviewer per batch
 - Lead: **opus high** (the lead's model and effort, so its cost doesn't move with the level saved elsewhere; **default** uses the saved ones)
 - Billing: **plan** (who pays for the leads: **plan**, with Remote Control, or **sdk**, Orlando's API key through the Agent SDK, without it)
-- Lead budget: **<amount>** (US dollars, the most one lead may spend on **sdk**; the plan ignores it)
+- Lead budget: **40** (US dollars, the most one lead may spend on **sdk**; the plan ignores it)
 - Internet: **no** (what leads and their agents may reach: **no**, no web tools and no network for shell commands; the hosts their commands need, such as **registry.npmjs.org, pypi.org**, for those only; **shell only**, no web tools but shell commands as before, for projects whose checks can't run in the sandbox (an Electron window, zsh background jobs); or **yes**, no sandbox and web tools as Orlando's settings say)
 
 To stop the relay after the current batch, change **on** to **off** in the Relay line. Keep that line to those words alone: with anything else on it, nothing starts.
@@ -458,7 +461,7 @@ These scripts are one person's working code, shared from Orlando's setup with pr
 
 ### `lead-settings.json`
 
-The settings every relay lead session starts with, which turn a permission question into a "no" so a lead never waits on one.
+The settings every lead session runs with: a permission question becomes a refusal, so a lead never waits on one overnight.
 
 ```
 {
@@ -470,9 +473,9 @@ The settings every relay lead session starts with, which turn a permission quest
 
 ### `close-pane-later.sh`
 
-Closes a Rex pane once the session in it has been idle for a while, so finished lead sessions are put away and don't pile up.
+Closes a finished lead's Rex pane once its session has been idle for a set time, so old sessions don't pile up. It never closes a pane while its session is working.
 
-**Needs to run:** Rex, jq, and zsh.
+**Needs to run:** Rex, jq, and macOS.
 
 ```
 #!/bin/zsh -f
@@ -539,7 +542,7 @@ while (( EPOCHSECONDS < give_up )); do
     left=$wait
     why="its session is working"
   else
-    # The end of its last turn, in this Mac's own time: "2026-11-12T06:47:19...".
+    # The end of its last turn, in this Mac's own time: "<date>T<time>...".
     idle=-1
     if [[ -n "$last" ]] && strftime -r -s at '%Y-%m-%dT%H:%M:%S' "${last[1,19]}" 2>/dev/null; then
       idle=$(( now - at ))
@@ -568,9 +571,9 @@ exit 0
 
 ### `memory-fuse.sh`
 
-Watches the biggest processes on the Mac while a relay runs and stops any single process a relay lead started once it passes a quarter of the Mac's memory. It is started by the start script and ends by itself.
+Watches the biggest processes on the Mac while a relay lead runs and stops any single process a lead started that grows past a quarter of the Mac's memory. It can also just report what it sees.
 
-**Needs to run:** Rex, jq, zsh, and macOS.
+**Needs to run:** Rex, jq, and macOS.
 
 ```
 #!/bin/zsh -f
@@ -582,12 +585,12 @@ Watches the biggest processes on the Mac while a relay runs and stops any single
 # with everything it started. The lead is told in one line in its pane, and a
 # note goes in ~/.claude/relay-fuse.log.
 #
-# Why it exists: a test once fed a very long answer to a
+# Why it exists: a test fed a very long answer to a
 # shell line whose memory grows with the square of its input. One zsh asked
-# for many times the Mac's memory within seconds. Nearly all of it was empty pages, so most of
+# for far more than the Mac's memory within seconds. Nearly all of it was empty pages, so most of
 # the Mac's memory stayed free, but macOS counted them, declared itself out of
 # memory, stopped a wave of its own services and showed Orlando its alarm,
-# over and over. `ulimit` cannot cap memory on macOS
+# nine times in a quarter of an hour. `ulimit` cannot cap memory on macOS
 # (setrlimit fails), so something has to watch.
 #
 #   memory-fuse.sh watch   watch until no relay lead has run for about ten
@@ -797,9 +800,9 @@ esac
 
 ### `sdk-run.py`
 
-Runs one Claude Code session through the Agent SDK on an API key, with a hard budget cap and a cost log. The start script uses it when a roadmap's Billing line says sdk, and it also works by hand.
+Runs one Claude Code session through the Agent SDK on an API key, with a hard budget cap, and records its cost. The relay uses it when its Controls choose SDK billing.
 
-**Needs to run:** uv, the Claude Agent SDK, and macOS.
+**Needs to run:** uv, the Claude Agent SDK for Python, and macOS.
 
 ```
 # /// script
@@ -818,7 +821,7 @@ Usage:
       [--label TEXT] [--settings FILE] [--read-dir DIR ...] [--roadmap FILE]
       (--prompt TEXT | --prompt-file PATH)
 
-- Claude Code reads the key from its secure store itself (an apiKeyHelper
+- Claude Code reads the key from the login Keychain itself (an apiKeyHelper
   setting), so it is never in the environment of the commands, hooks and MCP
   servers the session starts, and auto mode stays on (tested; the
   CLAUDE_CODE_SUBPROCESS_ENV_SCRUB route switches auto mode off). It is never
@@ -896,8 +899,8 @@ def main() -> None:
         max_buffer_size=64 * 1024 * 1024,
         # Claude Code's own system prompt (the SDK's default is a bare one), plus
         # the one rule a run like this needs: it ends when the session ends its
-        # turn, so background agents still working then are lost (a reviewer
-        # was once cut off mid-read).
+        # turn, so background agents still working then are lost (a reviewer was
+        # once cut off mid-read).
         system_prompt={"type": "preset", "preset": "claude_code", "append": HEADLESS_NOTE},
         **kw,
     )
@@ -960,9 +963,9 @@ if __name__ == "__main__":
 
 ### `start-lead.sh`
 
-Starts a fresh Claude Code session to lead the next batch of a project's roadmap, reads the roadmap's Controls and batches by strict rules, and puts finished sessions' panes away. It can also say what it would start or where the relay stands.
+Starts a fresh Claude Code session in a Rex pane to lead the next batch of a project's roadmap, puts finished sessions away, or reports where the relay stands. It reads the roadmap's Controls strictly, so odd or quoted text can never start a relay.
 
-**Needs to run:** Rex, jq, uv (for the API key mode), and zsh.
+**Needs to run:** Rex, jq, uv, Claude Code, and macOS.
 
 ````
 #!/bin/zsh
@@ -1015,10 +1018,10 @@ roadmap="$project/roadmap.md"
 # first "## Batches" section, each with its Status on the line right under its
 # heading. Text in a code block or a quote is skipped. So a Log entry, a quoted
 # line or a pasted example can never switch the relay on, rename it, or queue
-# a batch (the heartbeat's security review). Anything
+# a batch (the heartbeat's security review, finding P3). Anything
 # written another way reads as off or not there. A batch Status, a Stop after
 # batch line or a Lead line that can't be read starts nothing and says so,
-# rather than being passed over (the setup review).
+# rather than being passed over (the setup review, K4, K5, K8).
 
 # Shared by every reader below. Windows line endings are dropped. A code block
 # opens on a line of three or more backticks or tildes and closes only on a
@@ -1077,8 +1080,8 @@ name="${name//[^A-Za-z0-9 _-]/}"
 # The first batch that is running or queued, in the order of the file. Only
 # headings under "## Batches" are batches: a Log entry headed "### Batch 1,
 # done" is not one. A running batch was left part way by a session that was
-# stopped (a power cut, a usage limit): the new session carries on from what
-# is there.
+# stopped (a power cut, a usage limit): the new session carries on from what is
+# there.
 #
 # Every numbered batch, one per line: its status word, a tab, its heading. The
 # known words are queued, running, done, "queued, low" and "not queued"; any
@@ -1153,12 +1156,12 @@ unclear_lead='roadmap.md'"'"'s Lead line can'"'"'t be read: nothing starts. Writ
 # bills Orlando's plan, with Remote Control on. "sdk" runs the lead through
 # the Agent SDK (sdk-run.py, beside this script) on his API key, which his
 # plan's promotional credit covers, without Remote Control, and stopped at
-# the Controls' Lead budget. Claude Code reads the key
+# the Controls' Lead budget. Claude Code reads the key from the Keychain
 # itself, through the apiKeyHelper sdk-run.py sets; this script never reads
 # it. Each lead starts the next with this script, so the choice holds until
 # the line changes. "api" (an interactive claude with an apiKeyHelper) is
 # refused: it is billed as Claude Code, which the credit doesn't cover, and
-# it once drained his paid balance until every call was refused.
+# once it drained his paid balance until every call was refused.
 # "?" for a line that is there but not in a known form, or more than one:
 # nothing starts, rather than bill the wrong account.
 billing=$(awk "$awk_lib"'
@@ -1201,8 +1204,8 @@ case "$billing" in
   api)  billing_says="api, refused (use sdk)" ;;
   *)    billing_says="?" ;;
 esac
-# Internet: the Controls' Internet line (Orlando's word).
-# A lead reads text from outside the project
+# Internet: the Controls' Internet line (agent security, and
+# Orlando's word). A lead reads text from outside the project
 # (fetched pages, packages, tool output) with his files in reach, so the way
 # out is closed unless the roadmap opens it:
 #   no (no such line, or **no**)  no web search or fetch for the lead and its
@@ -1213,7 +1216,7 @@ esac
 #   shell only  no web search or fetch, but shell commands run outside the
 #        sandbox as before, for projects whose checks can't run inside it
 #        (an Electron window, zsh's background jobs, Rex): measured
-#   yes  as before: no sandbox, web tools as his own settings say
+#   yes  as before the sandbox: no sandbox, web tools as his own settings say
 # "?" for a line in another form, a host that isn't a plain host name, or
 # more than one line: nothing starts.
 internet=$(awk "$awk_lib"'
@@ -1247,6 +1250,45 @@ case "$internet" in
   *)     internet_says="?" ;;
 esac
 unclear_internet='roadmap.md'"'"'s Internet line can'"'"'t be read: nothing starts. Write "- Internet: **no**", "- Internet: **shell only**", "- Internet: **yes**", or the hosts a lead'"'"'s commands may reach, such as "- Internet: **registry.npmjs.org, pypi.org**", once, or leave the line out for no.'
+# The Controls' "Outside the sandbox" line: the project's own commands that
+# run outside the sandbox when the lead has no internet or a list of hosts,
+# such as its tests, when they need something the sandbox refuses (ps, sysctl).
+# Meant to move a project from shell only to no (tighter): first used for one
+# project's tests. Each is a path inside the project, written "./a/b".
+# Each is left out as typed from the project ("./tests/run") and by its full
+# path, alone or with arguments. No line: none. More than one line, or a
+# command in another form: "?", nothing starts.
+outside=()
+outside_line=$(awk "$awk_lib"'
+  fenceline($0) { next }
+  fence { next }
+  /^## / { sec = (!seen && $0 ~ /^## Controls([ \t]|$)/); if (sec) seen = 1; next }
+  sec && tolower($0) ~ /^[ \t]*([-*+][ \t]*)?(\*\*)?[ \t]*outside the sandbox/ { n++; line = $0 }
+  END {
+    if (!n) { print ""; exit }
+    if (n > 1 || line !~ /^- Outside the sandbox: \*\*/) { print "?"; exit }
+    v = substr(line, length("- Outside the sandbox: **") + 1); k = index(v, "**")
+    if (k < 2) { print "?"; exit }
+    print substr(v, 1, k - 1)
+  }
+' "$roadmap")
+if [[ "$outside_line" == "?" ]]; then
+  outside=("?")
+elif [[ -n "$outside_line" ]]; then
+  for c in "${(@s:,:)outside_line}"; do
+    c="${c//[[:space:]]/}"
+    if [[ "$c" =~ '^\./[A-Za-z0-9_][A-Za-z0-9._/-]*$' && "$c" != *..* && "$c" != */ ]]; then outside+=("$c"); else outside=("?"); break; fi
+  done
+fi
+unclear_outside='roadmap.md'"'"'s "Outside the sandbox" line can'"'"'t be read: nothing starts. Write it once, as the project'"'"'s own commands, such as "- Outside the sandbox: **./tests/run, ./tests/rehearsal**", or leave it out.'
+outside_says=""
+if [[ "${outside[1]}" != "?" && ${#outside} -gt 0 ]]; then
+  if [[ "$internet" == no || "$internet" == hosts ]]; then
+    outside_says="${(j:, :)outside} (and nothing else of the project's)"
+  else
+    outside_says="${(j:, :)outside}, which changes nothing while Internet is $internet"
+  fi
+fi
 # Where a lead's settings are written when it has no internet or a list of
 # hosts: under ~/.claude, which a sandboxed command can't write. Tests move it.
 settings_dir="${RELAY_SETTINGS_DIR:-$HOME/.claude/relay-settings}"
@@ -1364,6 +1406,7 @@ if [[ "$mode" == status ]]; then
   ' "$roadmap"
   if [[ "$billing" == "?" ]]; then echo "  Billing: can't be read"; else echo "  Billing: $billing_says"; fi
   if [[ "$internet" == "?" ]]; then echo "  Internet: can't be read"; else echo "  Internet: $internet_says"; fi
+  if [[ "${outside[1]}" == "?" ]]; then echo "  Outside the sandbox: can't be read"; elif [[ -n "$outside_says" ]]; then echo "  Outside the sandbox: $outside_says"; fi
   echo "Batches:"
   awk "$awk_lib"'
     fenceline($0) { name = ""; next }
@@ -1399,6 +1442,7 @@ if [[ "$mode" == status ]]; then
   [[ "$billing" == api ]] && echo "$refused_api"
   [[ "$billing" == sdk && "$budget" == "?" ]] && echo "$unclear_budget"
   [[ "$internet" == "?" ]] && echo "$unclear_internet"
+  [[ "${outside[1]}" == "?" ]] && echo "$unclear_outside"
   if pgrep -f 'memory-fuse\.sh watch$' >/dev/null 2>&1; then
     echo "The memory fuse is watching."
   else
@@ -1517,6 +1561,11 @@ if [[ "$internet" == "?" ]]; then
   put_away
   exit 0
 fi
+if [[ "${outside[1]}" == "?" ]]; then
+  echo "$unclear_outside"
+  put_away
+  exit 0
+fi
 
 # The lead's settings. With internet: lead-settings.json as it is. Shell
 # only: lead-settings.json and lead-offline.json's two denied web tools.
@@ -1539,8 +1588,11 @@ if [[ "$internet" != yes ]]; then
       else ($base[0] * $off[0])
         | .sandbox.network.allowedDomains = $ARGS.positional
         | .sandbox.excludedCommands += [.sandbox.excludedCommands[] | select(test("~/")) | gsub("~/"; $home + "/")]
+        | .sandbox.excludedCommands += [$outside | fromjson | .[] | ., . + " *", ($project + "/" + ltrimstr("./")), ($project + "/" + ltrimstr("./") + " *")]
       end
-    ' --arg shell "$([[ $internet == shell ]] && print 1 || print 0)" --args "${hosts[@]}" 2>/dev/null) || json=""
+    ' --arg shell "$([[ $internet == shell ]] && print 1 || print 0)" --arg project "$project" \
+      --arg outside "$(if (( ${#outside} )) && [[ "${outside[1]}" != "?" ]]; then "$jq_bin" -nc '$ARGS.positional' --args "${outside[@]}"; else print '[]'; fi)" \
+      --args "${hosts[@]}" 2>/dev/null) || json=""
   fi
   if [[ -z "$json" ]]; then
     echo "The lead's settings could not be put together from lead-settings.json and lead-offline.json (is jq there?): nothing starts." >&2
@@ -1570,7 +1622,16 @@ opening=("$rex_bin" run --json --focus=false --label "$sess" -c "$project")
 # waits all night on one (Orlando's call). Leads only: his own
 # sessions still ask. Without internet it comes with lead-offline.json, put
 # together above.
-session_cmd=(-- "$claude_bin" --remote-control "$sess" --permission-mode auto --settings "$lead_settings" "${lead_flags[@]}" "$prompt")
+# TASKS_NOBODY_WATCHING=1 marks the lead as a session nobody watches, for
+# Brega's connector: what it adds then waits for his OK (a Brega batch;
+# his yes, in Brega's Decisions plan). Through env, so
+# the variable reaches the lead whatever Rex passes on, and the process is
+# claude's own once env hands over. Every agent and connector the lead
+# starts inherits it. CLAUDE_CODE_ENABLE_PROMPT_SUGGESTION=false: no suggestion
+# pre-filled in the lead's input box, which a watching session once took for
+# his answer.
+mark=(/usr/bin/env TASKS_NOBODY_WATCHING=1 CLAUDE_CODE_ENABLE_PROMPT_SUGGESTION=false)
+session_cmd=(-- "${mark[@]}" "$claude_bin" --remote-control "$sess" --permission-mode auto --settings "$lead_settings" "${lead_flags[@]}" "$prompt")
 # On sdk: the same first message, model, effort, settings file and
 # permission mode, through sdk-run.py, which may read this skill's folder
 # (lead.md, the briefs) without asking, and loads the user's, project's and
@@ -1582,7 +1643,7 @@ if [[ "$billing" == sdk ]]; then
   uv_bin="${RELAY_TEST_UV:-$(command -v uv || true)}"
   [[ -n "$uv_bin" ]] || uv_bin="$HOME/.local/bin/uv"
   [[ -x "$uv_bin" ]] || { echo "Can't find uv: an sdk lead runs with uv run." >&2; exit 1; }
-  session_cmd=(-- "$uv_bin" run "$here/sdk-run.py" --cwd "$project" --budget "$budget" --settings "$lead_settings" --read-dir "$skill" --roadmap "$roadmap" "${lead_flags[@]}" --label "$sess" --prompt "$prompt")
+  session_cmd=(-- "${mark[@]}" "$uv_bin" run "$here/sdk-run.py" --cwd "$project" --budget "$budget" --settings "$lead_settings" --read-dir "$skill" --roadmap "$roadmap" "${lead_flags[@]}" --label "$sess" --prompt "$prompt")
 fi
 
 if [[ "$mode" == dry-run ]]; then
@@ -1590,6 +1651,7 @@ if [[ "$mode" == dry-run ]]; then
   echo "On: $lead_says."
   [[ "$billing" == sdk ]] && echo "Billing: $billing_says."
   echo "Internet: $internet_says."
+  [[ -n "$outside_says" ]] && echo "Outside the sandbox: $outside_says."
   [[ "$internet" != yes ]] && echo "Settings, written to $lead_settings at the start: $json"
   printf '%q ' "${opening[@]}" ${REX_SESSION:+-s} ${REX_SESSION:+"$REX_SESSION"} "${session_cmd[@]}"; echo
   exit 0
@@ -1651,10 +1713,10 @@ name_tab() {
 name_tab
 
 # Did it come up? Its process should be there within a few seconds.
-up=0
+up=0; lead_pid=""
 for i in {1..20}; do
   for p in $(pgrep -f "${lead_re}$sess( |\$)" || true); do
-    (( ${ancestors[(Ie)$p]} )) || up=1
+    (( ${ancestors[(Ie)$p]} )) || { up=1; lead_pid="$p"; }
   done
   (( up )) && break
   sleep 1
@@ -1669,6 +1731,17 @@ else
   echo "Started a fresh session for $batch. It is in this relay's tab in Rex and in the Claude app, both as \"$sess\".$carrying"
 fi
 echo "Read its pane with: rex capture -b $block"
+
+# Keep the Mac awake for exactly as long as the new lead's process lives,
+# including the idle minutes before its pane closes. Started here, outside the
+# sandbox, so a lead with no internet needs no caffeinate of its own, and
+# before the old lead ends, so the hand-off leaves no gap (the Mac sleeps after
+# one idle minute). Why: once the Mac slept twice under working
+# sessions, when leads switched keep-awake off or stopped their own holds.
+# A run with a stand-in for claude (this script's own tests) starts none.
+if [[ -z "${RELAY_TEST_CLAUDE:-}" && -n "$lead_pid" ]]; then
+  ( /usr/bin/caffeinate -ims -w "$lead_pid" </dev/null >/dev/null 2>&1 & )
+fi
 
 # The memory fuse: one for the whole Mac while any relay lead runs. It stops a
 # single runaway process that a lead or its agents started, before macOS runs
@@ -1686,9 +1759,9 @@ put_away
 
 ### `watch-relay.zsh`
 
-Watches one relay from another session and exits with an "EVENT:" line when a batch finishes, no lead is running, the relay's sessions have been quiet for 30 minutes, or a time limit passes. It costs nothing while it waits.
+Watches one relay from another session and exits with an "EVENT:" line when a batch finishes, no lead is running, the relay's sessions go quiet for 30 minutes, or the time limit passes. It costs nothing while it waits.
 
-**Needs to run:** zsh, and the start script from this skill.
+**Needs to run:** start-lead.sh from this skill, and so Rex and jq, and macOS.
 
 ```
 #!/bin/zsh

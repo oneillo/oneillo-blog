@@ -2,35 +2,35 @@
 
 - Kind: Claude Code walk-through
 - Address: https://oneillo.com/ai-setup/guides/how-the-setup-improves/
-- Last updated: 2026-11-28
+- Last updated: 2026-12-04
 
 > AI-written and cleaned from one person's working setup. Placeholders in angle brackets are not real values: ask your user for theirs. The newest version is at https://oneillo.com/ai-setup/guides/how-the-setup-improves/.
 
-Shows how corrections become lessons, reviewed and tested changes, and an approved update, so the setup improves without getting worse.
+Shows how corrections become lessons, reviewed and turned into setup changes, then checked against the current version before Orlando's OK puts them in place.
 
-This setup changes in a loop. Each step hands something to the next, and nothing replaces what runs now until Orlando says so.
+This setup is meant to get better over time without getting worse. It does that with a loop. Each step hands something to the next, and nothing changes until Orlando says so.
 
 ## Corrections become lessons
 
-It starts in an ordinary session. When Orlando corrects Claude, auto memory saves the correction as a `feedback` memory. It takes effect in the next session on its own. Over time these pile up, and every memory index line loads in every session, so they need regular review.
+It starts in ordinary sessions. When Orlando corrects Claude, the correction is saved as a `feedback` memory. It applies from the next session on its own. Over time these memories pile up, and every memory index line loads in every session, so they need a review.
 
 ## The Process feedback skill reviews them
 
-The Process feedback skill (`/process-feedback`) reads every saved memory, for the workspace and for each agent. It suggests one action for each: keep it as a memory, promote it to a rules file, an agent definition, or a skill, turn it into a hook, merge it with another, or delete it. It leans toward the narrowest place that covers the lesson, and toward merging and deleting. It shows only what it would change, waits for Orlando's input, and then applies what was agreed. The Tune setup skill runs it too.
+The Process feedback skill, started with `/process-feedback`, reads every saved memory, both the workspace's and each agent's. For each one, it suggests a single action. The memory can stay where it is, move into a rules file, an agent definition, or a skill, become a hook, merge with a similar memory, or be deleted. It leans toward the narrowest place that fully covers the lesson, and toward merging and deleting, because every line costs context.
 
-## The Tune setup skill proposes changes
+It shows only the memories it would change and waits for Orlando's input before it touches anything. Then it applies what was agreed.
 
-The Tune setup skill (`/tune-setup`) researches current Anthropic guidance and checks the rules, skills, agents, and settings against it. Its proposed memory changes join its other findings. It writes one proposals page, ranked by value, with what to change, why, the expected effect, and the risk. It applies nothing until Orlando approves specific proposals. It also says plainly when guidance conflicts with how he likes to work, and he decides.
+## The Tune setup skill turns lessons into changes
 
-## The Evals skill and tool check the change
+The Tune setup skill, started with `/tune-setup`, runs the memory review as part of its work. It also researches current Anthropic guidance and checks the rules, skills, and agents against it. It then writes a page of proposals, ranked by value. Each one says what to change, why, the expected effect, and the risk. It changes nothing itself.
 
-Some proposals, such as a changed agent, a new model or effort, or an edited instruction file, can be tested before they go live. The Evals skill runs the Evals tool, which checks that a change is no worse than the current version, using blind judging by three judges. Both versions answer the same cases. The judges compare the answers, and Orlando gets one page with the verdict.
+## The Evals skill checks a change
 
-The skill has firm limits. It never proposes a change by itself, because a check starts only after Orlando and a session have decided on a change. It never edits the current file. It also works on a copy kept outside any folder Claude Code loads, so the candidate can't go live early.
+Once Orlando and a session have decided on a specific change, the Evals skill checks it. It never looks for changes on its own. The Evals tool has the current version and the changed version answer the same cases. A blind panel of three AI judges compares the answers. Orlando gets a one-page verdict on whether the change is no worse than what runs now.
 
-## Orlando's OK puts it in place
+## Orlando's OK
 
-The verdict is information, not a decision. Whether the candidate replaces the current version is Orlando's call, in his own words. Until then, nothing changes. Once he agrees, the change goes in.
+The checks never replace anything. Whatever the verdict, the change goes in only when Orlando says so in his own words. Until then, the current version keeps running.
 
 ## The pieces it joins
 

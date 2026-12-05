@@ -2,23 +2,23 @@
 
 - Kind: Claude Code skill
 - Address: https://oneillo.com/ai-setup/skills/podcast/
-- Last updated: 2026-11-27
-- Also changed: 2026-11-22
+- Last updated: 2026-12-04
+- Also changed: 2026-11-27, 2026-11-22
 
 > AI-written and cleaned from one person's working setup. Placeholders in angle brackets are not real values: ask your user for theirs. The newest version is at https://oneillo.com/ai-setup/skills/podcast/.
 
-Turns source documents into a two-host podcast MP3, writing the script and rendering the voices on the Mac.
+Turns source documents into a two-host podcast-style MP3 to listen to, writing the script and rendering it locally with Kokoro.
 
-- **What it is:** Podcast is a Claude Code skill that turns source documents into a two-host MP3 episode, with the script written and the voices rendered locally.
+- **What it is:** Podcast is a Claude Code skill that turns source documents into a two-host, podcast-style MP3 by writing a script and rendering it locally.
 - **How it starts:** You type `/podcast`. Claude can also pick it up when it fits.
 - **Where the file goes:** `~/.claude/skills/podcast/SKILL.md`
 - **Needs:** Kokoro, uv, and Apple Music
-- **To make it yours:** Put your own values where you see `<album-name>`.
+- **To make it yours:** Put your own values where you see `<series name>`.
   Taken out for privacy: 1 family detail and 1 career detail.
 
 ## The skill file (`SKILL.md`)
 
-The main instructions for the podcast skill: how to read the sources, write a two-host script, render it to an MP3 with Kokoro, and hand it off.
+The skill's instructions for turning documents into a two-host podcast episode, covering the script format, writing rules, rendering, and hand-off.
 
 ````
 ---
@@ -36,7 +36,7 @@ Turns material into a two-host conversation rendered to MP3 on his Mac. No cloud
 
 - **Sources:** files or a folder from the arguments or conversation. Read them fully. On conflicts, go with the most recent, well-sourced one and tell Orlando in chat (not in the audio).
 - **Length:** a cap, not a target. Say what the material needs and stop: never pad to reach a length, and a short episode is fine. Keep each episode under about 25 minutes (about 3,750 words at 150 spoken words a minute) so he can hear it in one sitting: the Music app loses his place once he plays anything else. If the material needs more, split it into episodes that each stand on their own. Honor a length he asks for.
-- **Focus:** what it's for (learning a topic, a book summary). Infer it; ask one question only if you can't.
+- **Focus:** what it's for (preparing for a meeting, learning a topic, a book summary). Infer it; ask one question only if you can't.
 
 ## 2. Write the script
 
@@ -45,7 +45,7 @@ Save to `<project>/podcast/<slug>-script.md`, `<project>` being the folder the s
 ```
 ---
 title: "The big picture"
-album: "<album-name>"
+album: "<series name>"
 track: 1
 sources: ...
 pronounce: GIF=jif; SQL=sequel
@@ -57,7 +57,7 @@ B: Co-host reply.
 
 - One turn per line: `A:` (lead host, knows the material) or `B:` (co-host, asks what Orlando would ask and pushes back). Only `A:`/`B:` lines are spoken.
 - `pronounce:` maps words the voices may get wrong (names, brands, homographs, anything unusual) to spellings that sound right.
-- `title:`, `album:`, `track:` become MP3 tags, so Apple Music shows each set as one album by the artist Claude AI (the renderer sets the artist). Short title, since the album carries the series name. One album per set, the same on every episode, tracks numbered in listening order. A set of take twos gets its own album ("..., take two").
+- `title:`, `album:`, `track:` become MP3 tags, so Apple Music shows each set as one album by the artist Claude AI (the renderer sets the artist). Short title, since the album carries the series name. One album per set, the same on every episode, tracks numbered in listening order. A set of take twos gets its own album ("..., take two"). When several albums form a series meant to be heard in order, start each album name with its two-digit place ("01 How models work"), since Music sorts albums by name.
 
 Writing for the ear:
 - Open with why the episode matters and the single most important takeaway. Close with a recap and anything Orlando can think through while he listens.

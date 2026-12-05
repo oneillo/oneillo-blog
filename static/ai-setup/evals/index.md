@@ -2,11 +2,12 @@
 
 - Kind: Tool for a Claude Code setup
 - Address: https://oneillo.com/ai-setup/evals/
-- Last updated: 2026-11-28
+- Last updated: 2026-12-04
+- Also changed: 2026-11-28
 
 > AI-written and cleaned from one person's working setup. Placeholders in angle brackets are not real values: ask your user for theirs. The newest version is at https://oneillo.com/ai-setup/evals/.
 
-Checks that a changed agent, model, or instruction file is no worse than the current one, using blind judging by three judges.
+Checks that a change to an AI agent is no worse than the current one, using blind comparisons by three AI judges and a one-page verdict.
 
 Not public yet.
 

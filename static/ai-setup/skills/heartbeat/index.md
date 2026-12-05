@@ -2,17 +2,17 @@
 
 - Kind: Claude Code skill
 - Address: https://oneillo.com/ai-setup/skills/heartbeat/
-- Last updated: 2026-11-27
-- Also changed: 2026-11-22
+- Last updated: 2026-12-04
+- Also changed: 2026-11-27, 2026-11-22
 
 > AI-written and cleaned from one person's working setup. Placeholders in angle brackets are not real values: ask your user for theirs. The newest version is at https://oneillo.com/ai-setup/skills/heartbeat/.
 
-Adds, changes, pauses, or removes scheduled jobs on a Mac scheduler that runs a free check first, then a capped agent session if there is work.
+Adds, changes, pauses, or removes scheduled jobs on a Mac, each a free check followed by a capped agent session when there is work.
 
-- **What it is:** Heartbeat jobs is a Claude Code skill that adds, changes, pauses, and removes the scheduled jobs of a Mac scheduler.
+- **What it is:** Heartbeat is a Claude Code skill that manages the jobs on a Mac scheduler, where each job runs a free check and then a capped agent session if there is work.
 - **How it starts:** You type `/heartbeat`. Claude can also pick it up when it fits.
 - **Where the file goes:** `~/.claude/skills/heartbeat/SKILL.md`
-- **Needs:** the heartbeat scheduler, Rex, and macOS
+- **Needs:** Rex and macOS
 
 **Works with:**
 - **Calls:** [Relay](https://oneillo.com/ai-setup/skills/relay/).
@@ -20,12 +20,12 @@ Adds, changes, pauses, or removes scheduled jobs on a Mac scheduler that runs a 
 
 ## The skill file (`SKILL.md`)
 
-The skill's instructions for managing scheduled jobs on the heartbeat, covering how to see what jobs exist, write a new job file, and change, pause, or remove a job.
+The instructions for adding, changing, pausing, and removing the jobs of a Mac scheduler, and for checking what jobs exist and whether they work.
 
 ````
 ---
 name: heartbeat
-description: Adds, changes, pauses or removes jobs on Orlando's heartbeat, the scheduler on his Mac (a free check, then a capped agent session if there is work). Use when he asks for something to run on a schedule ("every morning, check...", "every 30 minutes, watch..."), to change when a job runs, to pause or resume the heartbeat or one job, to watch another relay, or what jobs he has.
+description: Adds, changes, pauses or removes jobs on Orlando's heartbeat, the scheduler on his Mac (a free check, then a capped agent session if there is work). Use when he asks for something to run on a schedule ("every morning, check...", "every 30 minutes, watch..."), to change when a job runs, to pause or resume the heartbeat or one job, to keep the Mac awake or let it sleep, to watch another relay, or what jobs he has.
 ---
 
 # Heartbeat jobs
@@ -94,6 +94,7 @@ Never add anything that turns permission checks off. The heartbeat refuses it, a
 
 - **When it runs:** change `when:`. Applies at the next tick (within 30 minutes).
 - **Pause everything:** `heartbeat pause`; `heartbeat resume` restarts. Jobs that were due catch up once.
+- **Keep the Mac awake, or let it sleep:** `heartbeat keep-awake` says which is on; `heartbeat keep-awake on` or `off` switches it (Latido's Keep awake / Let it sleep button does the same). On, the Mac doesn't go to sleep by itself, paused or not, so jobs and the relay watchdog run while he's away; the display still sleeps. Off saves power. Before switching it off, check no relay or long job needs the Mac overnight.
 - **Pause one job:** `enabled: no` in its file; `enabled: yes` turns it back on.
 - **A job that paused itself** after three failures in a row (a working run ends the row, and so does a check finding no work, unless a run in the row failed): say why (`heartbeat log --job <name>`), then `heartbeat resume <name>` once he agrees.
 - **Remove a job:** with his yes, `trash` its file (and its check, if nothing else uses it).

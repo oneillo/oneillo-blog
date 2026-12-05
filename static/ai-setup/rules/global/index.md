@@ -2,24 +2,24 @@
 
 - Kind: Claude Code rules file
 - Address: https://oneillo.com/ai-setup/rules/global/
-- Last updated: 2026-11-27
-- Also changed: 2026-11-22
+- Last updated: 2026-12-04
+- Also changed: 2026-11-27, 2026-11-22
 
 > AI-written and cleaned from one person's working setup. Placeholders in angle brackets are not real values: ask your user for theirs. The newest version is at https://oneillo.com/ai-setup/rules/global/.
 
-Sets the style, file habits, cleanup duties, and Python rules that every Claude Code session and agent follows.
+Sets global rules for every Claude Code session: style, keeping the Mac awake, file habits, cleanup, browser use, and Python with uv.
 
-- **What it is:** The global steering file is a Claude Code rules file (global) that sets how every session and agent writes, keeps the Mac awake, handles files, cleans up, and runs Python.
+- **What it is:** Global Steering is a Claude Code global rules file that sets how every session and agent writes, keeps the Mac awake, handles files, cleans up, and runs Python.
 - **How it starts:** Every Claude Code session reads it at the start.
 - **Where the file goes:** `~/.claude/CLAUDE.md`
-- **Needs:** Rex, uv, and Chrome
+- **Needs:** uv, Rex, and macOS
 
 **Works with:**
-- **Also mentions:** [Rex](https://oneillo.com/ai-setup/skills/rex/).
+- **Also mentions:** [Heartbeat](https://oneillo.com/ai-setup/skills/heartbeat/) and [Rex](https://oneillo.com/ai-setup/skills/rex/).
 
 ## The rules file (`CLAUDE.md`)
 
-The global rules file that every Claude Code session reads. It sets the writing style, keeps the Mac awake during long jobs, and covers file habits, cleanup, the browser, and Python.
+The global rules file that every Claude Code session and agent reads, covering writing style, keeping the Mac awake, file habits, cleanup, browser use, and Python scripts.
 
 ````
 # Global Steering
@@ -37,7 +37,7 @@ For all Claude Code sessions and agents.
 
 ## Keeping the Mac Awake
 
-- When I step away, work with you over Remote Control, or a job runs unattended, keep the Mac awake without being asked: wrap the long job in `caffeinate -ims <command>` (lasts exactly as long as it runs), or start one background `caffeinate -ims -t <seconds>` sized to the work, unless one is already running. The display may sleep (Remote Control doesn't need it). Stop only what you started.
+- When I step away, work with you over Remote Control, or a job runs unattended, keep the Mac awake without being asked. This Mac sleeps after one idle minute, so hold your own for as long as you work, even if another session holds one: wrap a single long job in `caffeinate -ims <command>`, or start a background `caffeinate -ims -w <your claude process id>` (walk up from `$$` with `ps -o ppid=`), never a fixed `-t` that can run out first. Never switch the heartbeat's keep-awake off mid-turn. When the work is done, stop your hold and start `caffeinate -ims -t 300`, so your last reply finishes. The display may sleep (Remote Control doesn't need it). Stop only what you started.
 - While the front desk (`~/ai/tools/scripts/front-desk.sh`, in its own Rex tab) runs with `--until`, it keeps the Mac awake: start nothing more.
 - When I step away and the session isn't on Remote Control, suggest `/remote-control`. While it is, send a push notification when work is ready for my feedback or blocked on me, and each time a reply ends with a question for me. Never for routine progress.
 

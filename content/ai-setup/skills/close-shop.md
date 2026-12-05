@@ -31,13 +31,6 @@ madeBy: "setup-share"
 - **Needs:** git and uv
 - **Taken out for privacy:** 1 list of permissions, 2 paths, and 1 detail of how history is kept.
 
-<div class="works">
-
-**Works with:**
-- **Called by:** <a href="/ai-setup/rules/workspace/">Workspace rules</a>.
-
-</div>
-
 </section>
 
 <section class="file">

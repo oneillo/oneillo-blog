@@ -1,8 +1,8 @@
 ---
 title: "How a session ends: a walk-through of Orlando's Claude Code setup"
 date: 2026-11-24
-lastmod: 2026-11-28
-summary: "AI-written: Shows how a session saves project context, checks corrections are in memory, links new notes, and commits before it ends."
+lastmod: 2026-12-04
+summary: "AI-written: Shows how a session saves where a project stands, files what will last, turns corrections into lessons, and commits before it ends."
 heading: "How a session ends"
 linkTitle: "How a session ends"
 author: "Orlando O'Neill"
@@ -17,35 +17,37 @@ hideMeta: true
 madeBy: "setup-share"
 ---
 
-<div class="post-description">Shows how a session saves project context, checks corrections are in memory, links new notes, and commits before it ends.</div>
+<div class="post-description">Shows how a session saves where a project stands, files what will last, turns corrections into lessons, and commits before it ends.</div>
 
-<p class="ai-setup-label">Written by AI from Orlando's setup. Last updated <time datetime="2026-11-28">2026-11-28</time>. <a href="/ai-setup/#how-this-section-is-made">How this is made</a>.</p>
+<p class="ai-setup-label">Written by AI from Orlando's setup. Last updated <time datetime="2026-12-04">2026-12-04</time>. <a href="/ai-setup/#how-this-section-is-made">How this is made</a>.</p>
 
-A working session ends with one command: <code>&#47;close&#45;shop</code>. The Close shop skill runs three steps in order, so nothing learned is lost and the next session starts clean.
+A working session should not end with its lessons trapped in the chat. This setup closes a session in a set order, so the next one can start clean.
 
-## Step 1: Save where the project stands
+The habits behind this come from the Workspace rules, which every agent follows. They cover when to ask, where files go, how git history is kept, and how feedback is logged. The skills below put those habits into steps.
 
-For each project the session changed, the Close shop skill follows the Save session skill. That skill writes a <code>context&#46;md</code> file at the root of the project folder. The file holds the goal, constraints, current state, key decisions, next steps, and open questions.
+## Save where the project stands
 
-The skill keeps the file short, because a future session reads it at the start. It merges with any existing file, keeps earlier decisions, and rewrites the current state instead of stacking dated updates. It also checks the files before claiming something is done.
+The Save session skill runs first, with <code>&#47;save&#45;session</code>. It finds the project folder the session worked on, then writes or updates a <code>context&#46;md</code> file at its root. That file holds the goal, the constraints, the current state, the key decisions, the next steps, and the open questions.
 
-The Workspace rules set this habit. They say every project folder gets a <code>context&#46;md</code> when it is created. They also say to read it first when a project is resumed.
+If the file already exists, the skill reads it and merges, so earlier decisions are kept. It checks the files before it says anything is done, and it keeps the text short, because a future session reads it at the start.
 
-Next, the Close shop skill moves anything that will stay true after the project ends into the knowledge base. It records the move in <code>context&#46;md</code>. Then it follows the Connect skill for the notes it added or changed. That skill links each note to the concept notes it discusses. It also creates a concept note when an idea now recurs across sources.
+## Wrap up the session
 
-## Step 2: Check corrections are in memory
+The Close shop skill, run with <code>&#47;close&#45;shop</code>, does the wrap-up in three steps. Step one runs Save session for each project the session changed. Then it moves anything that will stay true after the project ends into the knowledge base, checks it, and notes the move in <code>context&#46;md</code>.
 
-The skill scans the session for moments when Orlando corrected the approach, repeated himself, or confirmed that a non-obvious approach worked. Each lesson that would change how an agent works goes into memory as a <code>feedback</code> memory. This follows the Workspace rules, which send corrections to memory instead of a separate log.
+Step two checks that corrections from the session are saved as feedback memories. Step three commits the session's changes in each local git repo, only the files this session touched.
 
-Later, the Process feedback skill (<code>&#47;process&#45;feedback</code>) reviews those memories. For each one, it suggests an action: keep it, merge it, delete it, or promote it to a rules file, an agent, a skill, or a hook. Nothing changes until Orlando agrees.
+## Link what was added
 
-## Step 3: Commit
+The Connect skill runs from Close shop for the notes it added. It links each new note to the concept notes it discusses. It creates a concept note only when an idea recurs across at least two sources. It also adds links between areas when the connection is real.
 
-The workspace, the Claude Code config, and the knowledge base each keep a local git history. The Close shop skill commits this session's changes by explicit path, including the <code>context&#46;md</code> and memory changes. It never pushes. Changes from other sessions are listed, and Orlando is asked about them once.
+## Turn corrections into lasting lessons
+
+The Process feedback skill, run with <code>&#47;process&#45;feedback</code>, comes later. It reads every saved memory and suggests one action for each. A memory might stay, move into a rules file, an agent, or a skill, become a hook, merge with another, or be deleted. Nothing changes until Orlando agrees.
 
 ## What you get
 
-A project folder with a <code>context&#46;md</code> that tells the next session where to pick up, lessons saved in memory, and every change committed.
+A project folder with a current <code>context&#46;md</code>, durable knowledge filed and linked, corrections saved, and the changes committed. The next session reads that file first and knows where to pick up.
 
 ## The pieces it joins
 

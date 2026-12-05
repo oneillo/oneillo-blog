@@ -1,8 +1,8 @@
 ---
-title: "Global rules: a Claude Code rules file that sets style and habits for every session"
+title: "Global rules: a Claude Code rules file that sets global rules for every session"
 date: 2026-11-22
-lastmod: 2026-11-27
-summary: "AI-written: Sets the style, file habits, cleanup duties, and Python rules that every Claude Code session and agent follows."
+lastmod: 2026-12-04
+summary: "AI-written: Sets global rules for every Claude Code session: style, keeping the Mac awake, file habits, cleanup, browser use, and Python with uv."
 heading: "Global rules"
 linkTitle: "Global rules"
 author: "Orlando O'Neill"
@@ -17,23 +17,23 @@ hideMeta: true
 madeBy: "setup-share"
 ---
 
-<div class="post-description">Sets the style, file habits, cleanup duties, and Python rules that every Claude Code session and agent follows.</div>
+<div class="post-description">Sets global rules for every Claude Code session: style, keeping the Mac awake, file habits, cleanup, browser use, and Python with uv.</div>
 
-<p class="ai-setup-label">Written by AI from Orlando's setup. Last updated <time datetime="2026-11-27">2026-11-27</time>. Also changed: <time datetime="2026-11-22">2026-11-22</time>. <a href="/ai-setup/#how-this-section-is-made">How this is made</a>.</p>
+<p class="ai-setup-label">Written by AI from Orlando's setup. Last updated <time datetime="2026-12-04">2026-12-04</time>. Also changed: <time datetime="2026-11-27">2026-11-27</time>, <time datetime="2026-11-22">2026-11-22</time>. <a href="/ai-setup/#how-this-section-is-made">How this is made</a>.</p>
 
 <section class="facts facts-rule">
 
 <div class="facts-head"><span class="tag tag-rule">Rules</span></div>
 
-- **What it is:** The global steering file is a Claude Code rules file (global) that sets how every session and agent writes, keeps the Mac awake, handles files, cleans up, and runs Python.
+- **What it is:** Global Steering is a Claude Code global rules file that sets how every session and agent writes, keeps the Mac awake, handles files, cleans up, and runs Python.
 - **How it starts:** Every Claude Code session reads it at the start.
 - **Where the file goes:** <code>&#126;&#47;&#46;claude&#47;CLAUDE&#46;md</code>
-- **Needs:** Rex, uv, and Chrome
+- **Needs:** uv, Rex, and macOS
 
 <div class="works">
 
 **Works with:**
-- **Also mentions:** <a href="/ai-setup/skills/rex/">Rex</a>.
+- **Also mentions:** <a href="/ai-setup/skills/heartbeat/">Heartbeat</a> and <a href="/ai-setup/skills/rex/">Rex</a>.
 
 </div>
 
@@ -45,7 +45,7 @@ madeBy: "setup-share"
 
 <a href="#claude-md">Link to this file</a>
 
-The global rules file that every Claude Code session reads. It sets the writing style, keeps the Mac awake during long jobs, and covers file habits, cleanup, the browser, and Python.
+The global rules file that every Claude Code session and agent reads, covering writing style, keeping the Mac awake, file habits, cleanup, browser use, and Python scripts.
 
 <figure class="code">
 <div class="code-bar"><span class="code-name">CLAUDE.md</span><span class="code-meta">Markdown · 44 lines</span><button type="button" class="ai-setup-copy copy" hidden>Copy</button></div>
@@ -65,7 +65,7 @@ For all Claude Code sessions and agents.
 
 ## Keeping the Mac Awake
 
-- When I step away, work with you over Remote Control, or a job runs unattended, keep the Mac awake without being asked: wrap the long job in `caffeinate -ims <span class="ph">&lt;command&gt;</span>` (lasts exactly as long as it runs), or start one background `caffeinate -ims -t <span class="ph">&lt;seconds&gt;</span>` sized to the work, unless one is already running. The display may sleep (Remote Control doesn&#x27;t need it). Stop only what you started.
+- When I step away, work with you over Remote Control, or a job runs unattended, keep the Mac awake without being asked. This Mac sleeps after one idle minute, so hold your own for as long as you work, even if another session holds one: wrap a single long job in `caffeinate -ims <span class="ph">&lt;command&gt;</span>`, or start a background `caffeinate -ims -w <span class="ph">&lt;your claude process id&gt;</span>` (walk up from `$$` with `ps -o ppid=`), never a fixed `-t` that can run out first. Never switch the heartbeat&#x27;s keep-awake off mid-turn. When the work is done, stop your hold and start `caffeinate -ims -t 300`, so your last reply finishes. The display may sleep (Remote Control doesn&#x27;t need it). Stop only what you started.
 - While the front desk (`~/ai/tools/scripts/front-desk.sh`, in its own Rex tab) runs with `--until`, it keeps the Mac awake: start nothing more.
 - When I step away and the session isn&#x27;t on Remote Control, suggest `/remote-control`. While it is, send a push notification when work is ready for my feedback or blocked on me, and each time a reply ends with a question for me. Never for routine progress.
 

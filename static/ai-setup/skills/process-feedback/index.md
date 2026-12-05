@@ -18,7 +18,7 @@ Reviews saved memories, promotes lasting lessons to the right rules file, agent,
 
 **Works with:**
 - **Calls:** [Tune setup](https://oneillo.com/ai-setup/skills/tune-setup/).
-- **Called by:** [Tune setup](https://oneillo.com/ai-setup/skills/tune-setup/) and [Workspace rules](https://oneillo.com/ai-setup/rules/workspace/).
+- **Called by:** [Tune setup](https://oneillo.com/ai-setup/skills/tune-setup/).
 
 ## The skill file (`SKILL.md`)
 

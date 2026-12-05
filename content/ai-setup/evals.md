@@ -1,8 +1,8 @@
 ---
-title: "Evals: a tool for a Claude Code setup that checks a change is no worse than before"
+title: "Evals: a tool for a Claude Code setup"
 date: 2026-11-28
-lastmod: 2026-11-28
-summary: "AI-written: Checks that a changed agent, model, or instruction file is no worse than the current one, using blind judging by three judges."
+lastmod: 2026-12-04
+summary: "AI-written: Checks that a change to an AI agent is no worse than the current one, using blind comparisons by three AI judges and a one-page verdict."
 heading: "Evals"
 linkTitle: "Evals"
 author: "Orlando O'Neill"
@@ -17,9 +17,9 @@ hideMeta: true
 madeBy: "setup-share"
 ---
 
-<div class="post-description">Checks that a changed agent, model, or instruction file is no worse than the current one, using blind judging by three judges.</div>
+<div class="post-description">Checks that a change to an AI agent is no worse than the current one, using blind comparisons by three AI judges and a one-page verdict.</div>
 
-<p class="ai-setup-label">Written by AI from Orlando's setup. Last updated <time datetime="2026-11-28">2026-11-28</time>. <a href="/ai-setup/#how-this-section-is-made">How this is made</a>.</p>
+<p class="ai-setup-label">Written by AI from Orlando's setup. Last updated <time datetime="2026-12-04">2026-12-04</time>. Also changed: <time datetime="2026-11-28">2026-11-28</time>. <a href="/ai-setup/#how-this-section-is-made">How this is made</a>.</p>
 
 Not public yet.
 

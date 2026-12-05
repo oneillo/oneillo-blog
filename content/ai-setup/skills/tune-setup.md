@@ -36,7 +36,7 @@ madeBy: "setup-share"
 
 **Works with:**
 - **Calls:** <a href="/ai-setup/skills/evals/">Evals</a> and <a href="/ai-setup/skills/process-feedback/">Process feedback</a>.
-- **Called by:** <a href="/ai-setup/skills/process-feedback/">Process feedback</a> and <a href="/ai-setup/rules/workspace/">Workspace rules</a>.
+- **Called by:** <a href="/ai-setup/skills/process-feedback/">Process feedback</a>.
 - **Also mentions:** <a href="/ai-setup/skills/save-session/">Save session</a>.
 
 </div>

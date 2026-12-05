@@ -1,8 +1,8 @@
 ---
 title: "Podcast: a Claude Code skill that turns documents into a two-host podcast"
 date: 2026-11-22
-lastmod: 2026-11-27
-summary: "AI-written: Turns source documents into a two-host podcast MP3, writing the script and rendering the voices on the Mac."
+lastmod: 2026-12-04
+summary: "AI-written: Turns source documents into a two-host podcast-style MP3 to listen to, writing the script and rendering it locally with Kokoro."
 heading: "Podcast"
 linkTitle: "Podcast"
 author: "Orlando O'Neill"
@@ -17,19 +17,19 @@ hideMeta: true
 madeBy: "setup-share"
 ---
 
-<div class="post-description">Turns source documents into a two-host podcast MP3, writing the script and rendering the voices on the Mac.</div>
+<div class="post-description">Turns source documents into a two-host podcast-style MP3 to listen to, writing the script and rendering it locally with Kokoro.</div>
 
-<p class="ai-setup-label">Written by AI from Orlando's setup. Last updated <time datetime="2026-11-27">2026-11-27</time>. Also changed: <time datetime="2026-11-22">2026-11-22</time>. <a href="/ai-setup/#how-this-section-is-made">How this is made</a>.</p>
+<p class="ai-setup-label">Written by AI from Orlando's setup. Last updated <time datetime="2026-12-04">2026-12-04</time>. Also changed: <time datetime="2026-11-27">2026-11-27</time>, <time datetime="2026-11-22">2026-11-22</time>. <a href="/ai-setup/#how-this-section-is-made">How this is made</a>.</p>
 
 <section class="facts facts-skill">
 
 <div class="facts-head"><span class="tag tag-skill">Skill</span><span class="facts-cmd"><code>/podcast</code></span></div>
 
-- **What it is:** Podcast is a Claude Code skill that turns source documents into a two-host MP3 episode, with the script written and the voices rendered locally.
+- **What it is:** Podcast is a Claude Code skill that turns source documents into a two-host, podcast-style MP3 by writing a script and rendering it locally.
 - **How it starts:** You type <code>&#47;podcast</code>. Claude can also pick it up when it fits.
 - **Where the file goes:** <code>&#126;&#47;&#46;claude&#47;skills&#47;podcast&#47;SKILL&#46;md</code>
 - **Needs:** Kokoro, uv, and Apple Music
-- **To make it yours:** Put your own values where you see <code>&#60;album&#45;name&#62;</code>.
+- **To make it yours:** Put your own values where you see <code>&#60;series name&#62;</code>.
   Taken out for privacy: 1 family detail and 1 career detail.
 
 </section>
@@ -40,7 +40,7 @@ madeBy: "setup-share"
 
 <a href="#skill-md">Link to this file</a>
 
-The main instructions for the podcast skill: how to read the sources, write a two-host script, render it to an MP3 with Kokoro, and hand it off.
+The skill's instructions for turning documents into a two-host podcast episode, covering the script format, writing rules, rendering, and hand-off.
 
 <figure class="code">
 <div class="code-bar"><span class="code-name">SKILL.md</span><span class="code-meta">Markdown · 71 lines</span><button type="button" class="ai-setup-copy copy" hidden>Copy</button></div>
@@ -60,7 +60,7 @@ Turns material into a two-host conversation rendered to MP3 on his Mac. No cloud
 
 - **Sources:** files or a folder from the arguments or conversation. Read them fully. On conflicts, go with the most recent, well-sourced one and tell Orlando in chat (not in the audio).
 - **Length:** a cap, not a target. Say what the material needs and stop: never pad to reach a length, and a short episode is fine. Keep each episode under about 25 minutes (about 3,750 words at 150 spoken words a minute) so he can hear it in one sitting: the Music app loses his place once he plays anything else. If the material needs more, split it into episodes that each stand on their own. Honor a length he asks for.
-- **Focus:** what it&#x27;s for (learning a topic, a book summary). Infer it; ask one question only if you can&#x27;t.
+- **Focus:** what it&#x27;s for (preparing for a meeting, learning a topic, a book summary). Infer it; ask one question only if you can&#x27;t.
 
 ## 2. Write the script
 
@@ -69,7 +69,7 @@ Save to `<span class="ph">&lt;project&gt;</span>/podcast/<span class="ph">&lt;sl
 ```
 ---
 title: &quot;The big picture&quot;
-album: &quot;<span class="ph">&lt;album-name&gt;</span>&quot;
+album: &quot;<span class="ph">&lt;series name&gt;</span>&quot;
 track: 1
 sources: ...
 pronounce: GIF=jif; SQL=sequel
@@ -81,7 +81,7 @@ B: Co-host reply.
 
 - One turn per line: `A:` (lead host, knows the material) or `B:` (co-host, asks what Orlando would ask and pushes back). Only `A:`/`B:` lines are spoken.
 - `pronounce:` maps words the voices may get wrong (names, brands, homographs, anything unusual) to spellings that sound right.
-- `title:`, `album:`, `track:` become MP3 tags, so Apple Music shows each set as one album by the artist Claude AI (the renderer sets the artist). Short title, since the album carries the series name. One album per set, the same on every episode, tracks numbered in listening order. A set of take twos gets its own album (&quot;..., take two&quot;).
+- `title:`, `album:`, `track:` become MP3 tags, so Apple Music shows each set as one album by the artist Claude AI (the renderer sets the artist). Short title, since the album carries the series name. One album per set, the same on every episode, tracks numbered in listening order. A set of take twos gets its own album (&quot;..., take two&quot;). When several albums form a series meant to be heard in order, start each album name with its two-digit place (&quot;01 How models work&quot;), since Music sorts albums by name.
 
 Writing for the ear:
 - Open with why the episode matters and the single most important takeaway. Close with a recap and anything Orlando can think through while he listens.

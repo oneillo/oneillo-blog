@@ -2,39 +2,46 @@
 
 - Kind: Claude Code walk-through
 - Address: https://oneillo.com/ai-setup/guides/three-safety-nets/
-- Last updated: 2026-11-28
+- Last updated: 2026-12-04
 
 > AI-written and cleaned from one person's working setup. Placeholders in angle brackets are not real values: ask your user for theirs. The newest version is at https://oneillo.com/ai-setup/guides/three-safety-nets/.
 
-Shows the three ways to undo an agent's mistake: the Trash, local version history, and backups, from the smallest fix to the largest.
+Shows the three ways an agent's mistake can be undone, from the Trash to git history to the cloud copy, and when each one helps.
 
-Agents make mistakes. This setup has three layers that let you undo them. They run from the smallest fix to the largest, and each one covers a different kind of problem.
+Agents make mistakes. Orlando's setup assumes they will, so it has three safety nets, each one wider than the last. The Workspace rules (the shared rules every agent follows) and the page on how the workspace is organized describe them. Here is how they fit together.
 
-## 1. The Trash
+## Net one: the Trash
 
-The smallest safety net is the Trash. The Workspace rules tell agents to delete with the `trash` command, not `rm`. A file that is deleted this way is moved to the Trash, so a mistake can be recovered by taking the file back out.
+When an agent deletes a file, it moves the file to the Trash instead of removing it for good. This is the smallest net. It helps when a file was deleted by mistake and nothing else has gone wrong. To get the file back, open the Trash and move it out.
 
-Before an agent deletes something it didn't create, it checks that nothing else refers to it. There is one exception. Inside the scratch folder `tmp/`, plain `rm` is fine. Anything there may be deleted at any time, and the real originals live in project folders.
+## Net two: local version history
 
-Use the Trash when a single file or folder was removed by mistake.
+The workspace, the Claude Code config folder, and the notes vault are each a local git repo. Agents do all the git work. A session ends with a commit. Before any bulk change, such as moving or renaming many files, the agent commits a checkpoint first.
 
-## 2. Local version history
+This net helps when a change was wrong but the file still exists, or when many files changed at once. Every change can be seen and undone. To undo something, an agent restores the specific files from history. It does not reset the whole repo.
 
-The second net is version history. The workspace, the Claude Code configuration (agents, skills, and memory), and the knowledge base each keep their own local git history. Agents handle git, so Orlando never has to.
+The repos have no remote, so this history lives on the same computer as the files.
 
-Sessions commit their finished work, and the `/close-shop` skill commits at the end of a session. Before a bulk change, such as moving, renaming, or deleting many files, an agent first commits a checkpoint. That way the whole change can be undone in one step.
+## Net three: the cloud copy
 
-To undo something, the agent first confirms with Orlando. Then it restores the specific files that need it. It does not reset the whole repository. These histories are never pushed anywhere.
+The largest net is a copy in cloud storage. A script runs every 30 minutes and mirrors the workspace, the config folder, and the blog's folder. It skips scratch files, built apps, packages that can be downloaded again, and anything that holds a key or a token. Each git repo is packed into one bundle file, refreshed only when its history has changed. The script also limits how many deletions one run may make, so a single mistake can't empty the backup.
 
-Use this net when an edit went wrong, or when a larger change needs to be rolled back.
+This net helps when a file is gone completely. In Orlando's words, he can generally recover it from the cloud storage's recycle bin online.
 
-## 3. Backups
+It also covers the worst case, a new or wiped computer. Restoring takes several steps:
 
-The largest net is the backup layer. The workspace page says that backups are part of the design, so agents can work safely and changes can be undone. The pieces here say nothing more about how backups work or how to restore from them, so this walk-through doesn't either. Treat it as the last resort, for when the first two nets can't help.
+1. Sign in and wait for the backup to finish downloading.
+2. Install the tools.
+3. Copy the folders back, without deleting anything.
+4. Unpack each git bundle to put the history back.
+5. Check that every repo answers.
+6. Do a dry run of the backup, and turn the timer back on only when its list of deletions is next to empty.
 
-## How they fit together
+Keys and tokens are never in the backup, so each one is made again after a restore.
 
-Start with the smallest net that fits the problem. Check the Trash for a deleted file first, then the version history for a bad edit. Backups come last.
+## Which net to use
+
+Start small. Check the Trash first, then ask an agent to restore files from git history. Use the cloud copy last.
 
 ## The pieces it joins
 

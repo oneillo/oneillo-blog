@@ -19,7 +19,7 @@ The diagram as text:
 
 - How Orlando's AI setup fits together.
 - Orlando chats with a Claude Code session from the Mac or his phone.
-- Orlando uses his apps: Corillo (review documents with an agent), Brega (a to-do list shared with agents), Pregón (publish a post), and Latido (a window onto the heartbeat).
+- Orlando uses his apps: Corillo (review documents with an agent), Brega (a to-do list shared with agents), and Pregón (publish a post).
 - Corillo and Brega pass comments, edits, and tasks to a session and back.
 - While Orlando is away, the Heartbeat (jobs on a timer) and the Relay (a roadmap, one fresh session per batch) start sessions.
 - A session reads the rules at the start: global, workspace, and project.
@@ -53,7 +53,7 @@ The diagram as text:
 - [Rules](https://oneillo.com/ai-setup/rules/): the rules every session starts from (3 rules files).
 - [Skills](https://oneillo.com/ai-setup/skills/): written routines a session can run (11 skills).
 - [Custom agents](https://oneillo.com/ai-setup/agents/): roles a session can take, each with its own prompt (3 agents).
-- [Apps](https://oneillo.com/ai-setup/apps/): the apps around the sessions, described (6 apps).
+- [Apps](https://oneillo.com/ai-setup/apps/): the apps around the sessions, described (5 apps).
 - Tools: [Evals](https://oneillo.com/ai-setup/evals/), part of how the setup works, described (1 tool).
 - [Settings and hooks](https://oneillo.com/ai-setup/settings/): the switches underneath (2 hooks).
 
@@ -63,10 +63,10 @@ Orlando's weekly AI digest is public too, as the [Newsletter](https://oneillo.co
 
 Each one follows a job across several pieces, and links to each.
 
-- [How a session ends](https://oneillo.com/ai-setup/guides/how-a-session-ends/): Shows how a session saves project context, checks corrections are in memory, links new notes, and commits before it ends.
-- [How work runs while I'm away](https://oneillo.com/ai-setup/guides/while-im-away/): Shows how the keep-awake rule, the Relay skill, the Heartbeat skill, and the Latido app keep work going and report back while Orlando is away.
-- [Three safety nets](https://oneillo.com/ai-setup/guides/three-safety-nets/): Shows the three ways to undo an agent's mistake: the Trash, local version history, and backups, from the smallest fix to the largest.
-- [How the setup improves](https://oneillo.com/ai-setup/guides/how-the-setup-improves/): Shows how corrections become lessons, reviewed and tested changes, and an approved update, so the setup improves without getting worse.
+- [How a session ends](https://oneillo.com/ai-setup/guides/how-a-session-ends/): Shows how a session saves where a project stands, files what will last, turns corrections into lessons, and commits before it ends.
+- [How work runs while I'm away](https://oneillo.com/ai-setup/guides/while-im-away/): Shows how the keep-awake rule, the Relay skill, and the Heartbeat skill keep work going when nobody is at the computer, and how Orlando finds out what happened.
+- [Three safety nets](https://oneillo.com/ai-setup/guides/three-safety-nets/): Shows the three ways an agent's mistake can be undone, from the Trash to git history to the cloud copy, and when each one helps.
+- [How the setup improves](https://oneillo.com/ai-setup/guides/how-the-setup-improves/): Shows how corrections become lessons, reviewed and turned into setup changes, then checked against the current version before Orlando's OK puts them in place.
 
 ## What this setup runs on
 
@@ -99,7 +99,7 @@ The section's [feed](/ai-setup/index.xml) lists only its main pages, each when i
 - [Skills](https://oneillo.com/ai-setup/skills/index.md): The skills in Orlando's AI setup, the written routines a session can run.
 - [Custom agents](https://oneillo.com/ai-setup/agents/index.md): The custom agents in Orlando's AI setup, the roles a session can take.
 - [Apps](https://oneillo.com/ai-setup/apps/index.md): The apps around Orlando's AI sessions, each described in a few lines.
-- [Evals](https://oneillo.com/ai-setup/evals/index.md): Checks that a changed agent, model, or instruction file is no worse than the current one, using blind judging by three judges.
+- [Evals](https://oneillo.com/ai-setup/evals/index.md): Checks that a change to an AI agent is no worse than the current one, using blind comparisons by three AI judges and a one-page verdict.
 - [Settings and hooks](https://oneillo.com/ai-setup/settings/index.md): The settings and hooks in Orlando's AI setup, described by kind.
 - [How to borrow](https://oneillo.com/ai-setup/borrow/index.md): How to take a rule, skill, agent, or hook from Orlando's AI setup and make it work in your own Claude Code.
 - [What changed](https://oneillo.com/ai-setup/changes/index.md): Every publish of Orlando's AI setup, newest first, with the pieces each one added, changed, or removed.
