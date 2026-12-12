@@ -1,5 +1,5 @@
 ---
-title: "Stop Repeating Yourself: Team Rules and Skills for Your AI Team"
+title: "Stop Repeating Yourself to Your AI Agents"
 date: "2026-04-04"
 draft: false
 description: "When your agents keep making the same mistakes, you don't need more context files. You need team rules and skills."
