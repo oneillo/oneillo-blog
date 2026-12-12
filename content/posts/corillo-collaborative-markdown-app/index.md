@@ -1,5 +1,5 @@
 ---
-title: "Corillo: an AI agent collaborative Markdown editor"
+title: "I've Open Sourced Corillo, My Markdown Editor"
 date: 2026-11-22T14:40:20-08:00
 draft: false
 description: "Corillo is a free, open source Markdown editor for refining documents with your AI agents, the way you'd work through comments with teammates in Word."
