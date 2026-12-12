@@ -1,5 +1,5 @@
 ---
-title: "Building the Knowledge Base: Fixing the First Gaps in Your AI Team"
+title: "Your AI Team Doesn't Know Your Job Yet"
 date: "2026-03-27"
 draft: false
 description: "The first gaps you'll notice on your AI team are knowledge gaps. Here's how to build a knowledge base that fixes them without overwhelming your agents."
