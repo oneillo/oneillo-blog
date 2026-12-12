@@ -1,5 +1,5 @@
 ---
-title: "Your First AI Hire: Building Agents That Know Their Job"
+title: "Making Your First AI Hire"
 date: "2026-03-20"
 draft: false
 description: "A practical guide to scoping roles and creating persona prompts that make your AI agents more useful."
