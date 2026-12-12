@@ -1,8 +1,8 @@
 ---
-title: "200 Episodes Later: How I Learn With AI-Made Podcasts"
+title: "No Time to Read, So Claude Code Makes My Podcasts"
 date: 2026-12-11T22:13:26-08:00
 draft: false
-description: "I recently started using Claude Code to create \"learning podcasts,\" which are MP3s where two AI-generated hosts dive into a topic, often across multiple…"
+description: "I don't have much time to read, but I have plenty of time to listen. So Claude Code turns what I want to learn into podcasts."
 tags: ["ai", "agents", "productivity", "claude-code"]
 cover:
   image: "how-models-work-album.png"
