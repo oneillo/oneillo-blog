@@ -1,13 +1,9 @@
 ---
-title: "I've Been AI-Pilled: My Journey From Chatbots to Custom Agents"
-date: 2026-03-13
+title: "I've Been AI-Pilled"
+date: "2026-03-13"
 draft: false
-description: "How I went from occasionally using chatbots to managing a team of five custom AI agents — and why the benefits are compounding."
+description: "How I went from occasionally using chatbots to managing a team of five custom AI agents, and why the benefits are compounding."
 tags: ["ai", "llm", "productivity", "agents"]
-cover:
-  image: ""
-  alt: ""
-  hidden: true
 ---
 
 I was slow to start using generative AI, but over the last 7 months, AI has fundamentally changed how I work. I've gone from occasionally using AI to write text, to using it to create Python scripts, to now having a team of five custom AI agents that I collaborate with daily. I'm seeing how quickly the benefits are compounding, and as a result, I've been AI-pilled.
