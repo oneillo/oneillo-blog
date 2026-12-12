@@ -1,5 +1,5 @@
 ---
-title: "My AI Setup at Work: The Apps, Agents, and Automations I Use Daily"
+title: "My AI Setup at Work"
 date: "2026-10-24"
 draft: false
 description: "A marketer's tour of an AI setup that triages my to-dos, pulls my data, and backs itself up. The good news: my agents built almost all of it."
