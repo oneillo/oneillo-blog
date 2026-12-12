@@ -1,6 +1,6 @@
 ---
-title: "Watch: My Managed AI Presentation"
-date: 2026-05-23
+title: "My Managed AI Presentation"
+date: "2026-05-23"
 draft: false
 description: "A recorded presentation on using AI agents in non-technical roles, built around the Managed AI framework."
 tags: ["ai", "llm", "agents", "managed-ai-framework"]
