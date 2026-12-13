@@ -1,7 +1,7 @@
 ---
 title: "Skills: the Claude Code skills in Orlando's setup"
 date: 2026-11-22
-lastmod: 2026-12-04
+lastmod: 2026-12-13
 summary: "AI-written: the skills in Orlando's AI setup, the written routines a session can run."
 heading: "Skills"
 linkTitle: "Skills"
@@ -19,7 +19,7 @@ madeBy: "setup-share"
 
 <div class="post-description">The skills in Orlando's AI setup, the written routines a session can run.</div>
 
-<p class="ai-setup-label">Written by AI from Orlando's setup. Last updated <time datetime="2026-12-04">2026-12-04</time>. <a href="/ai-setup/#how-this-section-is-made">How this is made</a>.</p>
+<p class="ai-setup-label">Written by AI from Orlando's setup. Last updated <time datetime="2026-12-13">2026-12-13</time>. <a href="/ai-setup/#how-this-section-is-made">How this is made</a>.</p>
 
 A skill is a written routine. Orlando starts one with a slash, or Claude picks it up when it fits.
 
@@ -63,7 +63,7 @@ A skill is a written routine. Orlando starts one with a slash, or Claude picks i
 <div class="piece-grid">
 
 - <a href="/ai-setup/skills/heartbeat/">Heartbeat</a>: Adds, changes, pauses, or removes scheduled jobs on a Mac, each a free check followed by a capped agent session when there is work.
-- <a href="/ai-setup/skills/relay/">Relay</a>: Runs a roadmap unattended as a relay of fresh Claude Code sessions, each leading one batch, with checks, delivery, and a write-up.
+- <a href="/ai-setup/skills/relay/">Relay</a>: Runs a roadmap in batches while you're away, each led by a fresh Claude Code session that checks, delivers, and starts the next.
 
 </div>
 

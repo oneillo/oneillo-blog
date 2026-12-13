@@ -2,8 +2,8 @@
 
 - Kind: Apps around Claude Code
 - Address: https://oneillo.com/ai-setup/apps/
-- Last updated: 2026-12-04
-- Also changed: 2026-11-27, 2026-11-22
+- Last updated: 2026-12-13
+- Also changed: 2026-12-04, 2026-11-27, 2026-11-22
 
 > AI-written and cleaned from one person's working setup. Placeholders in angle brackets are not real values: ask your user for theirs. The newest version is at https://oneillo.com/ai-setup/apps/.
 
@@ -31,7 +31,7 @@ Not public yet.
 
 ## The heartbeat
 
-Runs AI agent jobs on a Mac on a timer, and shows what each job did, with a menu of jobs, recent runs, and any problems.
+Runs AI agent jobs on a Mac on a timer, checks for work first, and shows what each run did.
 
 Not public yet.
 

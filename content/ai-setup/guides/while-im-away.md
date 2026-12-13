@@ -1,8 +1,8 @@
 ---
 title: "How work runs while I'm away: a walk-through of Orlando's Claude Code setup"
 date: 2026-11-24
-lastmod: 2026-12-04
-summary: "AI-written: Shows how the keep-awake rule, the Relay skill, and the Heartbeat skill keep work going when nobody is at the computer, and how Orlando finds out what happened."
+lastmod: 2026-12-13
+summary: "AI-written: Shows how the keep-awake rule, the Relay skill, and the Heartbeat skill keep work going while you are away, and how you see what happened."
 heading: "How work runs while I'm away"
 linkTitle: "How work runs while I'm away"
 author: "Orlando O'Neill"
@@ -17,37 +17,33 @@ hideMeta: true
 madeBy: "setup-share"
 ---
 
-<div class="post-description">Shows how the keep-awake rule, the Relay skill, and the Heartbeat skill keep work going when nobody is at the computer, and how Orlando finds out what happened.</div>
+<div class="post-description">Shows how the keep-awake rule, the Relay skill, and the Heartbeat skill keep work going while you are away, and how you see what happened.</div>
 
-<p class="ai-setup-label">Written by AI from Orlando's setup. Last updated <time datetime="2026-12-04">2026-12-04</time>. <a href="/ai-setup/#how-this-section-is-made">How this is made</a>.</p>
+<p class="ai-setup-label">Written by AI from Orlando's setup. Last updated <time datetime="2026-12-13">2026-12-13</time>. <a href="/ai-setup/#how-this-section-is-made">How this is made</a>.</p>
 
-Work can keep going while Orlando is away because a few pieces each cover one job: staying awake, running a long plan, and running on a schedule.
+Work can keep going while nobody sits at the Mac. Three pieces make that happen, and each does a different job.
 
-## Staying awake
+## Keeping the Mac awake
 
-The Global rules say that when he steps away, or a job runs unattended, a session keeps the Mac awake without being asked. This Mac sleeps after one idle minute, so each session holds its own hold with <code>caffeinate</code> for as long as it works. When the work is done, it lets go and starts a short five-minute hold, so its last reply finishes. The same rules say to send a push notification when work is ready for him or blocked on him, but never for routine progress.
+The Global rules say what to do first. When Orlando steps away, works over Remote Control, or a job runs unattended, a session keeps the Mac awake without being asked. It does this with <code>caffeinate &#45;ims</code>, either around one long job or in the background for as long as the session lives. The display may sleep. When the work is done, the session stops its own hold. The rules also say never to switch off the heartbeat's keep-awake in the middle of a turn.
 
-## Running a plan
+## Running a plan with the Relay skill
 
-The Relay skill runs a project's <code>roadmap&#46;md</code>, cut into batches, without him at the computer. A fresh session leads one batch. It briefs up to three builders, merges their work, runs the project's checks, and has a fresh reviewer read the result. Then it delivers, writes up what happened, and starts the next session.
+The Relay skill runs a project's <code>roadmap&#46;md</code> while Orlando is away. The roadmap is cut into batches. A fresh Claude Code session, called a lead, takes one batch. It briefs builders, merges their work, runs the project's checks, and has a fresh reviewer read the result. Then it delivers, writes up what happened, starts the next lead, and ends.
 
-State lives in the roadmap, a context file, and git, not in any session's memory. So a power cut or a usage limit is not the end: starting again picks up the batch left running. Decisions that are his sit in the roadmap with a recommendation, and the session follows it unless he has answered. Each session also keeps the Mac awake for as long as it lives.
+Each batch gets a new session because state lives in <code>roadmap&#46;md</code>, <code>context&#46;md</code>, and git, not in a session's memory. A relay that stops partway, from a power cut or a usage limit, picks up from those files.
 
-He steers from the Controls at the top of the roadmap. Setting Relay to off, or naming a batch to stop after, ends the relay cleanly.
+The roadmap's Controls decide whether the relay is on, and Orlando can change them at any time. Each lead also starts its own keep-awake hold, so the Mac stays up for as long as that lead runs.
 
-## Running on a schedule
+## Scheduled work with the Heartbeat skill
 
-The Heartbeat skill adds jobs that run on a timer. Each job is one file with a <code>when</code> setting, such as every 30 minutes or daily at a set time. A job can also have a <code>check</code>, a cheap command that says whether there is work. Only if there is does a capped agent session start, so a quiet day costs almost nothing.
+The Heartbeat skill manages jobs that run on a schedule. Each job is a small file with a <code>when</code>, an optional free <code>check</code> that says whether there is any work, and a checklist for the agent. If the check finds nothing, no agent starts. The Heartbeat skill can also switch keep-awake on or off, so jobs and the relay watchdog keep running while Orlando is away.
 
-One job is a relay watchdog. If a relay is on and its lead has gone away, the watchdog restarts it. That is what keeps a long plan moving overnight.
+The relay watchdog is one such job. It watches relay folders and restarts a relay that is on when its lead has gone away.
 
 ## Finding out what happened
 
-When he comes back, he has three places to look:
-
-- The roadmap's Log has what each finished batch did, what was left, and what he should try by hand.
-- <code>&#45;&#45;status</code> on the relay shows each batch and whether a lead is running.
-- <code>heartbeat log</code> shows the latest scheduled runs, and <code>heartbeat doctor</code> says whether the heartbeat is working.
+The roadmap's Log holds what each finished batch did, and git holds the work itself. <code>start&#45;lead&#46;sh &#60;project folder&#62; &#45;&#45;status</code> shows each batch's status and whether a lead is running. For scheduled jobs, <code>heartbeat status</code> shows each job's last and next run, <code>heartbeat log</code> shows the latest runs, and <code>heartbeat doctor</code> names anything that needs attention.
 
 ## The pieces it joins
 

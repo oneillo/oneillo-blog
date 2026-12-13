@@ -1,7 +1,7 @@
 ---
 title: "What changed: every update to Orlando's Claude Code setup"
 date: 2026-11-24
-lastmod: 2026-12-04
+lastmod: 2026-12-13
 summary: "AI-written: every publish of Orlando's AI setup, newest first, with the pieces each one added, changed, or removed."
 heading: "What changed"
 linkTitle: "What changed"
@@ -19,10 +19,11 @@ madeBy: "setup-share"
 
 <div class="post-description">Every publish of Orlando's AI setup, newest first, with the pieces each one added, changed, or removed.</div>
 
-<p class="ai-setup-label">Written by AI from Orlando's setup. Last updated <time datetime="2026-12-04">2026-12-04</time>. <a href="/ai-setup/#how-this-section-is-made">How this is made</a>.</p>
+<p class="ai-setup-label">Written by AI from Orlando's setup. Last updated <time datetime="2026-12-13">2026-12-13</time>. <a href="/ai-setup/#how-this-section-is-made">How this is made</a>.</p>
 
 Every publish of this section, newest first. Pieces are named by their titles only: old wording is never kept.
 
+- **2026-12-13.** Changed: <a href="/ai-setup/skills/relay/">Relay</a> and <a href="/ai-setup/apps/#heartbeat">the heartbeat</a>.
 - **2026-12-04.** Changed: <a href="/ai-setup/workspace/">How it's organized</a>, <a href="/ai-setup/rules/global/">Global rules</a>, <a href="/ai-setup/rules/workspace/">Workspace rules</a>, <a href="/ai-setup/skills/save-session/">Save session</a>, <a href="/ai-setup/skills/podcast/">Podcast</a>, <a href="/ai-setup/skills/heartbeat/">Heartbeat</a>, <a href="/ai-setup/skills/relay/">Relay</a>, <a href="/ai-setup/apps/#heartbeat">the heartbeat</a>, and <a href="/ai-setup/evals/">Evals</a>. Removed: Latido.
 - **2026-11-28.** Added: <a href="/ai-setup/evals/">Evals</a>.
 - **2026-11-28.** Changed: <a href="/ai-setup/workspace/">How it's organized</a>, <a href="/ai-setup/rules/workspace/">Workspace rules</a>, and <a href="/ai-setup/agents/writer/">Writer</a>.

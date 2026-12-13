@@ -64,7 +64,7 @@ Orlando's weekly AI digest is public too, as the [Newsletter](https://oneillo.co
 Each one follows a job across several pieces, and links to each.
 
 - [How a session ends](https://oneillo.com/ai-setup/guides/how-a-session-ends/): Shows how a session saves where a project stands, files what will last, turns corrections into lessons, and commits before it ends.
-- [How work runs while I'm away](https://oneillo.com/ai-setup/guides/while-im-away/): Shows how the keep-awake rule, the Relay skill, and the Heartbeat skill keep work going when nobody is at the computer, and how Orlando finds out what happened.
+- [How work runs while I'm away](https://oneillo.com/ai-setup/guides/while-im-away/): Shows how the keep-awake rule, the Relay skill, and the Heartbeat skill keep work going while you are away, and how you see what happened.
 - [Three safety nets](https://oneillo.com/ai-setup/guides/three-safety-nets/): Shows the three ways an agent's mistake can be undone, from the Trash to git history to the cloud copy, and when each one helps.
 - [How the setup improves](https://oneillo.com/ai-setup/guides/how-the-setup-improves/): Shows how corrections become lessons, reviewed and turned into setup changes, then checked against the current version before Orlando's OK puts them in place.
 

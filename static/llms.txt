@@ -21,7 +21,7 @@ Every page in one file: https://oneillo.com/ai-setup/llms-full.txt
 - [Publish setup](https://oneillo.com/ai-setup/skills/publish-setup/index.md): Publishes the AI Setup section of a blog: cleans private details, checks twice, builds pages, and asks before going live.
 - [Podcast](https://oneillo.com/ai-setup/skills/podcast/index.md): Turns source documents into a two-host podcast-style MP3 to listen to, writing the script and rendering it locally with Kokoro.
 - [Heartbeat](https://oneillo.com/ai-setup/skills/heartbeat/index.md): Adds, changes, pauses, or removes scheduled jobs on a Mac, each a free check followed by a capped agent session when there is work.
-- [Relay](https://oneillo.com/ai-setup/skills/relay/index.md): Runs a roadmap unattended as a relay of fresh Claude Code sessions, each leading one batch, with checks, delivery, and a write-up.
+- [Relay](https://oneillo.com/ai-setup/skills/relay/index.md): Runs a roadmap in batches while you're away, each led by a fresh Claude Code session that checks, delivers, and starts the next.
 - [Rex](https://oneillo.com/ai-setup/skills/rex/index.md): Manages Rex terminal sessions, tabs, and panes, runs commands in them, and reads their output.
 - [Evals](https://oneillo.com/ai-setup/skills/evals/index.md): Checks that a decided change to an agent or instruction file is no worse than the current version, using a blind panel of judges.
 - [Custom agents](https://oneillo.com/ai-setup/agents/index.md): The custom agents in Orlando's AI setup, the roles a session can take.
@@ -32,7 +32,7 @@ Every page in one file: https://oneillo.com/ai-setup/llms-full.txt
 - [Evals](https://oneillo.com/ai-setup/evals/index.md): Checks that a change to an AI agent is no worse than the current one, using blind comparisons by three AI judges and a one-page verdict.
 - [Settings and hooks](https://oneillo.com/ai-setup/settings/index.md): The settings and hooks in Orlando's AI setup, described by kind.
 - [How a session ends](https://oneillo.com/ai-setup/guides/how-a-session-ends/index.md): Shows how a session saves where a project stands, files what will last, turns corrections into lessons, and commits before it ends.
-- [How work runs while I'm away](https://oneillo.com/ai-setup/guides/while-im-away/index.md): Shows how the keep-awake rule, the Relay skill, and the Heartbeat skill keep work going when nobody is at the computer, and how Orlando finds out what happened.
+- [How work runs while I'm away](https://oneillo.com/ai-setup/guides/while-im-away/index.md): Shows how the keep-awake rule, the Relay skill, and the Heartbeat skill keep work going while you are away, and how you see what happened.
 - [Three safety nets](https://oneillo.com/ai-setup/guides/three-safety-nets/index.md): Shows the three ways an agent's mistake can be undone, from the Trash to git history to the cloud copy, and when each one helps.
 - [How the setup improves](https://oneillo.com/ai-setup/guides/how-the-setup-improves/index.md): Shows how corrections become lessons, reviewed and turned into setup changes, then checked against the current version before Orlando's OK puts them in place.
 - [How to borrow](https://oneillo.com/ai-setup/borrow/index.md): How to take a rule, skill, agent, or hook from Orlando's AI setup and make it work in your own Claude Code.
