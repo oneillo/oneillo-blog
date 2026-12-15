@@ -1,7 +1,7 @@
 ---
 title: "Orlando's Claude Code setup: rules, skills, agents, and hooks"
 date: 2026-11-22
-lastmod: 2026-12-13
+lastmod: 2026-12-14
 summary: "An AI-written tour of Orlando's personal AI setup: how it's organized, rules, skills, agents, apps, and settings."
 heading: "AI Setup"
 linkTitle: "AI Setup"
@@ -19,7 +19,7 @@ madeBy: "setup-share"
 
 <div class="post-description">A tour of Orlando's personal AI setup: how it's organized, rules, skills, agents, apps, and settings.</div>
 
-<aside class="ai-box"><p><strong>Written by AI.</strong> This page was generated from Orlando's own setup by an automated run, and checked for private details before it was published. <a href="/ai-setup/#how-this-section-is-made">How this section is made</a>. Last updated <time datetime="2026-12-13">2026-12-13</time>.</p></aside>
+<aside class="ai-box"><p><strong>Written by AI.</strong> This page was generated from Orlando's own setup by an automated run, and checked for private details before it was published. <a href="/ai-setup/#how-this-section-is-made">How this section is made</a>. Last updated <time datetime="2026-12-14">2026-12-14</time>.</p></aside>
 
 <section class="block what">
 
@@ -150,7 +150,7 @@ Each one follows a job across several pieces, and links to each.
 
 - <a href="/ai-setup/guides/how-a-session-ends/">How a session ends</a>: Shows how a session saves where a project stands, files what will last, turns corrections into lessons, and commits before it ends.
 - <a href="/ai-setup/guides/while-im-away/">How work runs while I'm away</a>: Shows how the keep-awake rule, the Relay skill, and the Heartbeat skill keep work going while you are away, and how you see what happened.
-- <a href="/ai-setup/guides/three-safety-nets/">Three safety nets</a>: Shows the three ways an agent's mistake can be undone, from the Trash to git history to the cloud copy, and when each one helps.
+- <a href="/ai-setup/guides/three-safety-nets/">Three safety nets</a>: Shows the three ways this setup undoes an agent's mistake: the Trash, local git history, and a cloud copy, and when each one helps.
 - <a href="/ai-setup/guides/how-the-setup-improves/">How the setup improves</a>: Shows how corrections become lessons, reviewed and turned into setup changes, then checked against the current version before Orlando's OK puts them in place.
 
 </section>
@@ -189,7 +189,7 @@ Every text here can be copied and made your own. <a href="/ai-setup/borrow/">How
 
 ## Last updated
 
-2026-12-13. Changed the Apps page, the How work runs while I'm away page, and the Relay skill.
+2026-12-14. Changed the Three safety nets page and the How it's organized page.
 
 <a href="/ai-setup/changes/">What changed</a> lists every publish, newest first.
 

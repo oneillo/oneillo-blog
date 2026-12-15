@@ -2,46 +2,40 @@
 
 - Kind: Claude Code walk-through
 - Address: https://oneillo.com/ai-setup/guides/three-safety-nets/
-- Last updated: 2026-12-04
+- Last updated: 2026-12-14
 
 > AI-written and cleaned from one person's working setup. Placeholders in angle brackets are not real values: ask your user for theirs. The newest version is at https://oneillo.com/ai-setup/guides/three-safety-nets/.
 
-Shows the three ways an agent's mistake can be undone, from the Trash to git history to the cloud copy, and when each one helps.
+Shows the three ways this setup undoes an agent's mistake: the Trash, local git history, and a cloud copy, and when each one helps.
 
-Agents make mistakes. Orlando's setup assumes they will, so it has three safety nets, each one wider than the last. The Workspace rules (the shared rules every agent follows) and the page on how the workspace is organized describe them. Here is how they fit together.
+Agents make mistakes. This setup assumes that, and keeps three safety nets under the work. They run from the smallest fix to the largest. The Workspace rules and the "How it's organized" page describe them.
 
-## Net one: the Trash
+## The Trash
 
-When an agent deletes a file, it moves the file to the Trash instead of removing it for good. This is the smallest net. It helps when a file was deleted by mistake and nothing else has gone wrong. To get the file back, open the Trash and move it out.
+The Workspace rules tell every agent to delete by moving files to the Trash, not by removing them for good. An agent that deletes the wrong file has not destroyed it. The file sits in the Trash.
 
-## Net two: local version history
+This is the net for a single file removed by mistake. To get it back, open the Trash and bring the file back. The one exception is the scratch folder, where agents may remove files directly. Nothing vital lives there, and the originals are in a project folder.
 
-The workspace, the Claude Code config folder, and the notes vault are each a local git repo. Agents do all the git work. A session ends with a commit. Before any bulk change, such as moving or renaming many files, the agent commits a checkpoint first.
+## Local version history
 
-This net helps when a change was wrong but the file still exists, or when many files changed at once. Every change can be seen and undone. To undo something, an agent restores the specific files from history. It does not reset the whole repo.
+The workspace, the Claude Code config folder, and the notes vault are each a local git repo. Agents do all the git work. They commit at the end of each session. Before any bulk change, such as moving, renaming, or deleting many files, they commit a checkpoint first.
 
-The repos have no remote, so this history lives on the same computer as the files.
+This is the net for changes that are wrong but not gone: an edit that broke something, or a large reshuffle. Every change can be seen and undone. To undo one, confirm with Orlando first. Then restore the specific files that changed. The rules say not to reset the whole repo.
 
-## Net three: the cloud copy
+## The cloud copy
 
-The largest net is a copy in cloud storage. A script runs every 30 minutes and mirrors the workspace, the config folder, and the blog's folder. It skips scratch files, built apps, packages that can be downloaded again, and anything that holds a key or a token. Each git repo is packed into one bundle file, refreshed only when its history has changed. The script also limits how many deletions one run may make, so a single mistake can't empty the backup.
+The third net is a copy in cloud storage, which keeps deleted files in its recycle bin for a while. Orlando uses OneDrive. A timer runs the backup every 30 minutes. It copies the workspace, the Claude Code config, and the blog. Each repo's git history is saved as one file, so the backup never copies thousands of small git files one by one. The backup also deletes only a few files per run, so a mistake cannot empty the cloud copy quickly.
 
-This net helps when a file is gone completely. In Orlando's words, he can generally recover it from the cloud storage's recycle bin online.
+This is the net for the worst cases: a file removed completely, or a wiped computer. In his words, he can generally recover a removed file from the recycle bin online. For a whole computer, a restore follows a plan:
 
-It also covers the worst case, a new or wiped computer. Restoring takes several steps:
+1. Sign in and let the backup download.
+2. Install the tools and sign in to GitHub.
+3. Copy the workspace and config back.
+4. Unpack each repo's saved history.
+5. Check that everything loads.
+6. Turn the backup timer on last, so a half-restored computer never wipes the backup.
 
-1. Sign in and wait for the backup to finish downloading.
-2. Install the tools.
-3. Copy the folders back, without deleting anything.
-4. Unpack each git bundle to put the history back.
-5. Check that every repo answers.
-6. Do a dry run of the backup, and turn the timer back on only when its list of deletions is next to empty.
-
-Keys and tokens are never in the backup, so each one is made again after a restore.
-
-## Which net to use
-
-Start small. Check the Trash first, then ask an agent to restore files from git history. Use the cloud copy last.
+Together, the three nets mean a mistake can be undone at a size that fits it.
 
 ## The pieces it joins
 
