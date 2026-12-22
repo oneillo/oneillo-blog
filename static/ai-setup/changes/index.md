@@ -2,7 +2,7 @@
 
 - Kind: Claude Code change log
 - Address: https://oneillo.com/ai-setup/changes/
-- Last updated: 2026-12-14
+- Last updated: 2026-12-21
 
 > AI-written and cleaned from one person's working setup. Placeholders in angle brackets are not real values: ask your user for theirs. The newest version is at https://oneillo.com/ai-setup/changes/.
 
@@ -10,6 +10,7 @@ Every publish of Orlando's AI setup, newest first, with the pieces each one adde
 
 Every publish of this section, newest first. Pieces are named by their titles only: old wording is never kept.
 
+- **2026-12-21.** Changed: [How it's organized](https://oneillo.com/ai-setup/workspace/), [Global rules](https://oneillo.com/ai-setup/rules/global/), [Workspace rules](https://oneillo.com/ai-setup/rules/workspace/), [Close shop](https://oneillo.com/ai-setup/skills/close-shop/), [Process feedback](https://oneillo.com/ai-setup/skills/process-feedback/), [Tune setup](https://oneillo.com/ai-setup/skills/tune-setup/), [Relay](https://oneillo.com/ai-setup/skills/relay/), [Rex](https://oneillo.com/ai-setup/skills/rex/), [Evals](https://oneillo.com/ai-setup/skills/evals/), [Writer](https://oneillo.com/ai-setup/agents/writer/), and [Trainer](https://oneillo.com/ai-setup/agents/trainer/).
 - **2026-12-14.** Changed: [How it's organized](https://oneillo.com/ai-setup/workspace/).
 - **2026-12-13.** Changed: [Relay](https://oneillo.com/ai-setup/skills/relay/) and [the heartbeat](https://oneillo.com/ai-setup/apps/#heartbeat).
 - **2026-12-04.** Changed: [How it's organized](https://oneillo.com/ai-setup/workspace/), [Global rules](https://oneillo.com/ai-setup/rules/global/), [Workspace rules](https://oneillo.com/ai-setup/rules/workspace/), [Save session](https://oneillo.com/ai-setup/skills/save-session/), [Podcast](https://oneillo.com/ai-setup/skills/podcast/), [Heartbeat](https://oneillo.com/ai-setup/skills/heartbeat/), [Relay](https://oneillo.com/ai-setup/skills/relay/), [the heartbeat](https://oneillo.com/ai-setup/apps/#heartbeat), and [Evals](https://oneillo.com/ai-setup/evals/). Removed: Latido.

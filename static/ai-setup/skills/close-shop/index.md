@@ -2,29 +2,31 @@
 
 - Kind: Claude Code skill
 - Address: https://oneillo.com/ai-setup/skills/close-shop/
-- Last updated: 2026-11-27
-- Also changed: 2026-11-22
+- Last updated: 2026-12-21
+- Also changed: 2026-11-27, 2026-11-22
 
 > AI-written and cleaned from one person's working setup. Placeholders in angle brackets are not real values: ask your user for theirs. The newest version is at https://oneillo.com/ai-setup/skills/close-shop/.
 
-Ends a working session in order: saves project context, checks corrections are in memory, and commits the session's changes.
+Ends a working session in order: saves where projects stand, checks that corrections are saved, and commits the session's changes.
 
-- **What it is:** Close shop is a Claude Code skill that ends a working session in three ordered steps.
+- **What it is:** Close shop is a Claude Code skill that ends a working session in order by saving project context, saving corrections, and committing changes.
 - **How it starts:** You type `/close-shop`. Claude doesn't start it by itself.
 - **Where the file goes:** `~/.claude/skills/close-shop/SKILL.md`
 - **Needs:** git and uv
-- **Taken out for privacy:** 1 list of permissions, 2 paths, and 1 detail of how history is kept.
+
+**Works with:**
+- **Called by:** [Workspace rules](https://oneillo.com/ai-setup/rules/workspace/).
 
 ## The skill file (`SKILL.md`)
 
-The main file of the skill. It sets out the three steps run at the end of a session: save project context, check that corrections are in memory, and commit the session's changes.
+The instructions for the end-of-session routine, used when Orlando types /close-shop or asks to close shop.
 
 ```
 ---
 name: close-shop
-description: Runs the end-of-session routine: saves project context, checks corrections are in memory, and commits this session's changes. Use when Orlando types /close-shop or asks to close shop.
+description: Runs the end-of-session routine: saves project context, checks corrections are saved where they belong, and commits this session's changes. Use when Orlando types /close-shop or asks to close shop.
 disable-model-invocation: true
-[A list of things the skill may do is left out here.]
+allowed-tools: Read, Write, Edit, Glob, Grep, Bash, AskUserQuestion
 ---
 
 # Close Shop
@@ -44,13 +46,13 @@ Then promote durable knowledge: anything that will stay true after the project e
 
 Say in one line what you moved and connected, or that nothing qualified.
 
-## Step 2: Check corrections are in memory
+## Step 2: Check corrections are saved
 
-Scan the session for moments Orlando corrected the approach, repeated himself, or confirmed a non-obvious approach worked. Each lesson that would change how an agent works in a future session must be in auto memory as a `feedback` memory (session's memory directory, auto memory format); save it if not. Skip one-off slips and anything already in a CLAUDE.md, agent file or memory. Say in one line what you saved, or that nothing qualified.
+Scan the session for moments Orlando corrected the approach, repeated himself, or confirmed a non-obvious approach worked. A standing rule must be in the right rule file and a lesson in auto memory as a `feedback` memory (session's memory directory, auto memory format), as "Feedback and Memory" in `~/ai/CLAUDE.md` says; save each one that isn't. Skip one-off slips and anything already in a CLAUDE.md, agent file or memory. Say in one line what you saved, or that nothing qualified.
 
 ## Step 3: Commit this session's changes
 
-The workspace, the Claude Code config folder, and the knowledge base are local git repos. Orlando never runs git; you do.
+`~/ai/`, `~/.claude/` and the knowledge base (`~/ai/knowledge-base/`, history in `~/ai/vault-history/`) are local git repos with no remote. Orlando never runs git; you do.
 
 For each of the three:
 
@@ -59,11 +61,11 @@ For each of the three:
 3. `git -C <repo> commit -m "<subject>" -- <paths>`. Subject `<agent>: <what changed>` (`writer`, `trainer`, `financial-advisor`, or `main` for a plain session), under 72 characters. Short body: bullets for the main changes and the project folder, if any.
 4. Skip a repo this session didn't change.
 
-A folder with its own repo (listed in the workspace's ignore file): commit there by that repo's own rules, never `git add -f` from the workspace, and name it in the closing line. If its rules say to ask about pushing, ask Orlando.
+A folder with its own repo (listed in `~/ai/.gitignore`): commit there by that repo's own rules, never `git add -f` from `~/ai`, and name it in the closing line. If its rules say to ask about pushing, ask Orlando.
 
 Leftovers (changes this session didn't make, usually Orlando's or another session's; left alone they sit uncommitted for days): if any remain in the three repos, list them and ask Orlando once whether another session is still working on them. If not, commit them by explicit path with subject `unattributed: <short summary>`. If one is, leave those files alone.
 
-Never push (the own-repo push question is the one exception), amend, rebase, reset or otherwise rewrite history. Never commit anything that looks like a secret; if a file looks like one, stop and ask.
+Never push (the own-repo push question is the one exception), amend, rebase, reset or otherwise rewrite history. Never commit secrets; if a file looks like one, stop and ask.
 
 Finish with one line per repo to Orlando: what was committed (or nothing), plus anything left uncommitted and why.
 ```

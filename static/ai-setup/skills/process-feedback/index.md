@@ -2,27 +2,27 @@
 
 - Kind: Claude Code skill
 - Address: https://oneillo.com/ai-setup/skills/process-feedback/
-- Last updated: 2026-11-27
-- Also changed: 2026-11-22
+- Last updated: 2026-12-21
+- Also changed: 2026-11-27, 2026-11-22
 
 > AI-written and cleaned from one person's working setup. Placeholders in angle brackets are not real values: ask your user for theirs. The newest version is at https://oneillo.com/ai-setup/skills/process-feedback/.
 
-Reviews saved memories, promotes lasting lessons to the right rules file, agent, skill, or hook, and prunes the rest.
+Reviews saved lessons, moves the lasting ones to the right place, and prunes the rest.
 
-- **What it is:** Process feedback is a Claude Code skill that reviews saved memories, moves lasting lessons to the right place, and deletes the rest.
+- **What it is:** Process feedback is a Claude Code skill that reviews saved memories, moves lasting lessons where they belong, and clears out the rest.
 - **How it starts:** You type `/process-feedback`. Claude doesn't start it by itself.
 - **Where the file goes:** `~/.claude/skills/process-feedback/SKILL.md`
 - **Needs:** Nothing extra
-- **To make it yours:** Put your own values where you see `<project-memory-folder>`.
-  Taken out for privacy: 1 path.
+- **To make it yours:** Put your own values where you see `<user>`.
+  Taken out for privacy: 1 user name in a path.
 
 **Works with:**
 - **Calls:** [Tune setup](https://oneillo.com/ai-setup/skills/tune-setup/).
-- **Called by:** [Tune setup](https://oneillo.com/ai-setup/skills/tune-setup/).
+- **Called by:** [Tune setup](https://oneillo.com/ai-setup/skills/tune-setup/) and [Workspace rules](https://oneillo.com/ai-setup/rules/workspace/).
 
 ## The skill file (`SKILL.md`)
 
-The full instructions for the skill. It reads every saved memory, suggests one action for each, and applies the agreed changes.
+The instructions for reviewing saved memories, deciding which to keep, promote, merge, or delete, and waiting for approval before changing anything.
 
 ```
 ---
@@ -32,11 +32,11 @@ disable-model-invocation: true
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash, AskUserQuestion
 ---
 
-Auto memory captures corrections as `feedback` memories, effective next session on their own. This review keeps them from piling up: every memory index line loads in every session. Runs within each `/tune-setup`, or when Orlando asks.
+Standing rules go straight into rule files; auto memory holds the lessons, as `feedback` memories, read as background from the next session on. This review keeps them from piling up: every memory index line loads in every session. Runs within each `/tune-setup`, or when Orlando asks.
 
 Read every memory file of every type (`user`, `feedback`, `project`, `reference`) and its index entry in:
 
-- `~/.claude/projects/<project-memory-folder>/memory/` (workspace memory, loads in every `~/ai` session)
+- `~/.claude/projects/-Users-<user>-ai/memory/` (workspace memory, loads in every `~/ai` session)
 - `~/.claude/agent-memory/<name>/` for each agent (loads for that agent)
 
 None: say so and stop.

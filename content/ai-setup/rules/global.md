@@ -1,8 +1,8 @@
 ---
-title: "Global rules: a Claude Code rules file that sets global rules for every session"
+title: "Global rules: a Claude Code rules file that sets the ground rules for every session"
 date: 2026-11-22
-lastmod: 2026-12-04
-summary: "AI-written: Sets global rules for every Claude Code session: style, keeping the Mac awake, file habits, cleanup, browser use, and Python with uv."
+lastmod: 2026-12-21
+summary: "AI-written: Sets ground rules for every Claude Code session: reply style, files, cleanup, Python, and keeping the Mac awake without taking over the screen."
 heading: "Global rules"
 linkTitle: "Global rules"
 author: "Orlando O'Neill"
@@ -17,18 +17,18 @@ hideMeta: true
 madeBy: "setup-share"
 ---
 
-<div class="post-description">Sets global rules for every Claude Code session: style, keeping the Mac awake, file habits, cleanup, browser use, and Python with uv.</div>
+<div class="post-description">Sets ground rules for every Claude Code session: reply style, files, cleanup, Python, and keeping the Mac awake without taking over the screen.</div>
 
-<p class="ai-setup-label">Written by AI from Orlando's setup. Last updated <time datetime="2026-12-04">2026-12-04</time>. Also changed: <time datetime="2026-11-27">2026-11-27</time>, <time datetime="2026-11-22">2026-11-22</time>. <a href="/ai-setup/#how-this-section-is-made">How this is made</a>.</p>
+<p class="ai-setup-label">Written by AI from Orlando's setup. Last updated <time datetime="2026-12-21">2026-12-21</time>. Also changed: <time datetime="2026-12-04">2026-12-04</time>, <time datetime="2026-11-27">2026-11-27</time>, <time datetime="2026-11-22">2026-11-22</time>. <a href="/ai-setup/#how-this-section-is-made">How this is made</a>.</p>
 
 <section class="facts facts-rule">
 
 <div class="facts-head"><span class="tag tag-rule">Rules</span></div>
 
-- **What it is:** Global Steering is a Claude Code global rules file that sets how every session and agent writes, keeps the Mac awake, handles files, cleans up, and runs Python.
+- **What it is:** Global rules is a Claude Code rules file (global) that tells every session and agent how to write, handle files, clean up, and behave on the Mac.
 - **How it starts:** Every Claude Code session reads it at the start.
 - **Where the file goes:** <code>&#126;&#47;&#46;claude&#47;CLAUDE&#46;md</code>
-- **Needs:** uv, Rex, and macOS
+- **Needs:** macOS, Rex, uv, and Claude in Chrome
 
 <div class="works">
 
@@ -45,10 +45,10 @@ madeBy: "setup-share"
 
 <a href="#claude-md">Link to this file</a>
 
-The global rules file that every Claude Code session and agent reads, covering writing style, keeping the Mac awake, file habits, cleanup, browser use, and Python scripts.
+The rules that apply to all Claude Code sessions and agents, covering writing style, keeping the Mac awake, the screen, files, cleanup, the browser, and Python.
 
 <figure class="code">
-<div class="code-bar"><span class="code-name">CLAUDE.md</span><span class="code-meta">Markdown · 44 lines</span><button type="button" class="ai-setup-copy copy" hidden>Copy</button></div>
+<div class="code-bar"><span class="code-name">CLAUDE.md</span><span class="code-meta">Markdown · 50 lines</span><button type="button" class="ai-setup-copy copy" hidden>Copy</button></div>
 
 <pre><code style="white-space: pre-wrap; word-break: normal; overflow-wrap: anywhere"># Global Steering
 
@@ -59,15 +59,20 @@ For all Claude Code sessions and agents.
 - Be direct: lead with the answer or action. No preamble, filler, trailing summaries, or restating a diff I can read.
 - No compliment sandwiches. If something is wrong, say so clearly.
 - Plain language, like a smart colleague, not a textbook. Short, direct sentences.
+- I&#x27;m not a developer: explain in everyday terms, and don&#x27;t ask me to run git or developer commands.
 - Headers and lists for multi-part answers; don&#x27;t over-structure short ones.
+- Parallel items (steps, options, principles) go in a list or table, never one paragraph joined by semicolons.
 - No emojis unless I ask.
 - No em dashes, in chat or files (they read as AI-written): use commas, colons, periods or parentheses.
 
 ## Keeping the Mac Awake
 
 - When I step away, work with you over Remote Control, or a job runs unattended, keep the Mac awake without being asked. This Mac sleeps after one idle minute, so hold your own for as long as you work, even if another session holds one: wrap a single long job in `caffeinate -ims <span class="ph">&lt;command&gt;</span>`, or start a background `caffeinate -ims -w <span class="ph">&lt;your claude process id&gt;</span>` (walk up from `$$` with `ps -o ppid=`), never a fixed `-t` that can run out first. Never switch the heartbeat&#x27;s keep-awake off mid-turn. When the work is done, stop your hold and start `caffeinate -ims -t 300`, so your last reply finishes. The display may sleep (Remote Control doesn&#x27;t need it). Stop only what you started.
-- While the front desk (`~/ai/tools/scripts/front-desk.sh`, in its own Rex tab) runs with `--until`, it keeps the Mac awake: start nothing more.
 - When I step away and the session isn&#x27;t on Remote Control, suggest `/remote-control`. While it is, send a push notification when work is ready for my feedback or blocked on me, and each time a reply ends with a question for me. Never for routine progress.
+
+## My Screen
+
+- Never take the Mac&#x27;s focus. Open apps, tabs and panes in the background (`open -g -a &lt;App&gt;`, `--focus=false` in Rex), and reopen an app you had to close the same way. Read an app&#x27;s version from its files: running its program opens it on my screen.
 
 ## Files
 
@@ -78,6 +83,7 @@ For all Claude Code sessions and agents.
 
 - Clean up after yourself, and brief every agent you start to do the same. Whatever a task creates that isn&#x27;t the deliverable (temp folders, test data, caches, builds, downloads, worktrees, background processes) is removed when the task ends. Tests remove what they create as they finish.
 - Leftovers that grow with use are a leak, like a memory leak, including in the system temp folder (`$TMPDIR`), not just the project folder.
+- Rex tabs and panes you open: name each for its work, keep related ones in one tab, close them when the work is done.
 - Before long, repeated or parallel runs: check what each run leaves behind and where, check free space (`df -h`), and put a cleanup or cap in place. Recheck free space at milestones.
 
 ## Browser

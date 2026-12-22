@@ -1,7 +1,7 @@
 ---
 title: "Orlando's Claude Code setup: rules, skills, agents, and hooks"
 date: 2026-11-22
-lastmod: 2026-12-14
+lastmod: 2026-12-21
 summary: "An AI-written tour of Orlando's personal AI setup: how it's organized, rules, skills, agents, apps, and settings."
 heading: "AI Setup"
 linkTitle: "AI Setup"
@@ -19,7 +19,7 @@ madeBy: "setup-share"
 
 <div class="post-description">A tour of Orlando's personal AI setup: how it's organized, rules, skills, agents, apps, and settings.</div>
 
-<aside class="ai-box"><p><strong>Written by AI.</strong> This page was generated from Orlando's own setup by an automated run, and checked for private details before it was published. <a href="/ai-setup/#how-this-section-is-made">How this section is made</a>. Last updated <time datetime="2026-12-14">2026-12-14</time>.</p></aside>
+<aside class="ai-box"><p><strong>Written by AI.</strong> This page was generated from Orlando's own setup by an automated run, and checked for private details before it was published. <a href="/ai-setup/#how-this-section-is-made">How this section is made</a>. Last updated <time datetime="2026-12-21">2026-12-21</time>.</p></aside>
 
 <section class="block what">
 
@@ -148,10 +148,10 @@ Orlando's weekly AI digest is public too, as the <a href="/newsletter/">Newslett
 
 Each one follows a job across several pieces, and links to each.
 
-- <a href="/ai-setup/guides/how-a-session-ends/">How a session ends</a>: Shows how a session saves where a project stands, files what will last, turns corrections into lessons, and commits before it ends.
-- <a href="/ai-setup/guides/while-im-away/">How work runs while I'm away</a>: Shows how the keep-awake rule, the Relay skill, and the Heartbeat skill keep work going while you are away, and how you see what happened.
-- <a href="/ai-setup/guides/three-safety-nets/">Three safety nets</a>: Shows the three ways this setup undoes an agent's mistake: the Trash, local git history, and a cloud copy, and when each one helps.
-- <a href="/ai-setup/guides/how-the-setup-improves/">How the setup improves</a>: Shows how corrections become lessons, reviewed and turned into setup changes, then checked against the current version before Orlando's OK puts them in place.
+- <a href="/ai-setup/guides/how-a-session-ends/">How a session ends</a>: Shows how a session saves project state, keeps what was learned, and commits its changes so the next session knows where to pick up.
+- <a href="/ai-setup/guides/while-im-away/">How work runs while I'm away</a>: Shows how the Mac stays awake, how planned and scheduled work starts and keeps going, and how to see what happened when you come back.
+- <a href="/ai-setup/guides/three-safety-nets/">Three safety nets</a>: Explains how the Trash, local version history, and a cloud copy let you undo an agent's mistake, and when each one helps.
+- <a href="/ai-setup/guides/how-the-setup-improves/">How the setup improves</a>: Shows how corrections become lessons, lessons become proposed changes, and changes get checked before the person's OK puts them in place.
 
 </section>
 
@@ -189,7 +189,7 @@ Every text here can be copied and made your own. <a href="/ai-setup/borrow/">How
 
 ## Last updated
 
-2026-12-14. Changed the Three safety nets page and the How it's organized page.
+2026-12-21. Changed the Trainer agent, the Writer agent, the How a session ends page, the How the setup improves page, the Three safety nets page, and 10 more pages.
 
 <a href="/ai-setup/changes/">What changed</a> lists every publish, newest first.
 

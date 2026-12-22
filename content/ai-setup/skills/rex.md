@@ -1,8 +1,8 @@
 ---
-title: "Rex: a Claude Code skill that controls Rex terminal sessions and panes"
+title: "Rex: a Claude Code skill that manages terminal sessions, tabs, and panes"
 date: 2026-11-22
-lastmod: 2026-11-27
-summary: "AI-written: Manages Rex terminal sessions, tabs, and panes, runs commands in them, and reads their output."
+lastmod: 2026-12-21
+summary: "AI-written: Manages Rex terminal sessions: opens tabs, arranges panes, runs commands, reads their output, and controls connected Rex apps."
 heading: "Rex"
 linkTitle: "Rex"
 author: "Orlando O'Neill"
@@ -17,15 +17,15 @@ hideMeta: true
 madeBy: "setup-share"
 ---
 
-<div class="post-description">Manages Rex terminal sessions, tabs, and panes, runs commands in them, and reads their output.</div>
+<div class="post-description">Manages Rex terminal sessions: opens tabs, arranges panes, runs commands, reads their output, and controls connected Rex apps.</div>
 
-<p class="ai-setup-label">Written by AI from Orlando's setup. Last updated <time datetime="2026-11-27">2026-11-27</time>. Also changed: <time datetime="2026-11-22">2026-11-22</time>. <a href="/ai-setup/#how-this-section-is-made">How this is made</a>.</p>
+<p class="ai-setup-label">Written by AI from Orlando's setup. Last updated <time datetime="2026-12-21">2026-12-21</time>. Also changed: <time datetime="2026-11-27">2026-11-27</time>, <time datetime="2026-11-22">2026-11-22</time>. <a href="/ai-setup/#how-this-section-is-made">How this is made</a>.</p>
 
 <section class="facts facts-skill">
 
 <div class="facts-head"><span class="tag tag-skill">Skill</span><span class="facts-cmd"><code>/rex</code></span></div>
 
-- **What it is:** Rex is a Claude Code skill that uses the rex command line tool to manage Rex sessions, tabs, and panes, run commands, and read terminal output.
+- **What it is:** Rex is a Claude Code skill that uses the rex command-line tool to manage terminal sessions, tabs, and panes, run commands, and control connected Rex apps.
 - **How it starts:** You type <code>&#47;rex</code>. Claude can also pick it up when it fits.
 - **Needs:** Rex
 

@@ -1,7 +1,7 @@
 ---
 title: "Skills: the Claude Code skills in Orlando's setup"
 date: 2026-11-22
-lastmod: 2026-12-13
+lastmod: 2026-12-21
 summary: "AI-written: the skills in Orlando's AI setup, the written routines a session can run."
 heading: "Skills"
 linkTitle: "Skills"
@@ -19,7 +19,7 @@ madeBy: "setup-share"
 
 <div class="post-description">The skills in Orlando's AI setup, the written routines a session can run.</div>
 
-<p class="ai-setup-label">Written by AI from Orlando's setup. Last updated <time datetime="2026-12-13">2026-12-13</time>. <a href="/ai-setup/#how-this-section-is-made">How this is made</a>.</p>
+<p class="ai-setup-label">Written by AI from Orlando's setup. Last updated <time datetime="2026-12-21">2026-12-21</time>. <a href="/ai-setup/#how-this-section-is-made">How this is made</a>.</p>
 
 A skill is a written routine. Orlando starts one with a slash, or Claude picks it up when it fits.
 
@@ -27,10 +27,10 @@ A skill is a written routine. Orlando starts one with a slash, or Claude picks i
 
 <div class="piece-grid">
 
-- <a href="/ai-setup/skills/close-shop/">Close shop</a>: Ends a working session in order: saves project context, checks corrections are in memory, and commits the session's changes.
-- <a href="/ai-setup/skills/process-feedback/">Process feedback</a>: Reviews saved memories, promotes lasting lessons to the right rules file, agent, skill, or hook, and prunes the rest.
+- <a href="/ai-setup/skills/close-shop/">Close shop</a>: Ends a working session in order: saves where projects stand, checks that corrections are saved, and commits the session's changes.
+- <a href="/ai-setup/skills/process-feedback/">Process feedback</a>: Reviews saved lessons, moves the lasting ones to the right place, and prunes the rest.
 - <a href="/ai-setup/skills/save-session/">Save session</a>: Saves a project's context at the end of a session so the next session can pick up where this one left off.
-- <a href="/ai-setup/skills/tune-setup/">Tune setup</a>: Researches current Anthropic guidance, then proposes improvements to the agents, skills, and rules of a Claude Code setup.
+- <a href="/ai-setup/skills/tune-setup/">Tune setup</a>: Checks a Claude Code setup against Anthropic's latest guidance and proposes changes to agents, skills, and rules files for approval.
 
 </div>
 
@@ -63,7 +63,7 @@ A skill is a written routine. Orlando starts one with a slash, or Claude picks i
 <div class="piece-grid">
 
 - <a href="/ai-setup/skills/heartbeat/">Heartbeat</a>: Adds, changes, pauses, or removes scheduled jobs on a Mac, each a free check followed by a capped agent session when there is work.
-- <a href="/ai-setup/skills/relay/">Relay</a>: Runs a roadmap in batches while you're away, each led by a fresh Claude Code session that checks, delivers, and starts the next.
+- <a href="/ai-setup/skills/relay/">Relay</a>: Works through a project roadmap while you're away, one batch per fresh session, with builders, checks, a reviewer, and a hand-off to the next.
 
 </div>
 
@@ -71,7 +71,7 @@ A skill is a written routine. Orlando starts one with a slash, or Claude picks i
 
 <div class="piece-grid">
 
-- <a href="/ai-setup/skills/rex/">Rex</a>: Manages Rex terminal sessions, tabs, and panes, runs commands in them, and reads their output.
+- <a href="/ai-setup/skills/rex/">Rex</a>: Manages Rex terminal sessions: opens tabs, arranges panes, runs commands, reads their output, and controls connected Rex apps.
 
 </div>
 
@@ -79,6 +79,6 @@ A skill is a written routine. Orlando starts one with a slash, or Claude picks i
 
 <div class="piece-grid">
 
-- <a href="/ai-setup/skills/evals/">Evals</a>: Checks that a decided change to an agent or instruction file is no worse than the current version, using a blind panel of judges.
+- <a href="/ai-setup/skills/evals/">Evals</a>: Checks that a change to an agent, model, or instruction file is no worse than the current version, using blind judges before anything is replaced.
 
 </div>

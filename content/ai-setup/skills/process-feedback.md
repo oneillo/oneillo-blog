@@ -1,8 +1,8 @@
 ---
-title: "Process feedback: a Claude Code skill that prunes memories and promotes lessons"
+title: "Process feedback: a Claude Code skill that sorts and prunes what Claude remembers"
 date: 2026-11-22
-lastmod: 2026-11-27
-summary: "AI-written: Reviews saved memories, promotes lasting lessons to the right rules file, agent, skill, or hook, and prunes the rest."
+lastmod: 2026-12-21
+summary: "AI-written: Reviews saved lessons, moves the lasting ones to the right place, and prunes the rest."
 heading: "Process feedback"
 linkTitle: "Process feedback"
 author: "Orlando O'Neill"
@@ -17,26 +17,26 @@ hideMeta: true
 madeBy: "setup-share"
 ---
 
-<div class="post-description">Reviews saved memories, promotes lasting lessons to the right rules file, agent, skill, or hook, and prunes the rest.</div>
+<div class="post-description">Reviews saved lessons, moves the lasting ones to the right place, and prunes the rest.</div>
 
-<p class="ai-setup-label">Written by AI from Orlando's setup. Last updated <time datetime="2026-11-27">2026-11-27</time>. Also changed: <time datetime="2026-11-22">2026-11-22</time>. <a href="/ai-setup/#how-this-section-is-made">How this is made</a>.</p>
+<p class="ai-setup-label">Written by AI from Orlando's setup. Last updated <time datetime="2026-12-21">2026-12-21</time>. Also changed: <time datetime="2026-11-27">2026-11-27</time>, <time datetime="2026-11-22">2026-11-22</time>. <a href="/ai-setup/#how-this-section-is-made">How this is made</a>.</p>
 
 <section class="facts facts-skill">
 
 <div class="facts-head"><span class="tag tag-skill">Skill</span><span class="facts-cmd"><code>/process-feedback</code></span></div>
 
-- **What it is:** Process feedback is a Claude Code skill that reviews saved memories, moves lasting lessons to the right place, and deletes the rest.
+- **What it is:** Process feedback is a Claude Code skill that reviews saved memories, moves lasting lessons where they belong, and clears out the rest.
 - **How it starts:** You type <code>&#47;process&#45;feedback</code>. Claude doesn't start it by itself.
 - **Where the file goes:** <code>&#126;&#47;&#46;claude&#47;skills&#47;process&#45;feedback&#47;SKILL&#46;md</code>
 - **Needs:** Nothing extra
-- **To make it yours:** Put your own values where you see <code>&#60;project&#45;memory&#45;folder&#62;</code>.
-  Taken out for privacy: 1 path.
+- **To make it yours:** Put your own values where you see <code>&#60;user&#62;</code>.
+  Taken out for privacy: 1 user name in a path.
 
 <div class="works">
 
 **Works with:**
 - **Calls:** <a href="/ai-setup/skills/tune-setup/">Tune setup</a>.
-- **Called by:** <a href="/ai-setup/skills/tune-setup/">Tune setup</a>.
+- **Called by:** <a href="/ai-setup/skills/tune-setup/">Tune setup</a> and <a href="/ai-setup/rules/workspace/">Workspace rules</a>.
 
 </div>
 
@@ -48,7 +48,7 @@ madeBy: "setup-share"
 
 <a href="#skill-md">Link to this file</a>
 
-The full instructions for the skill. It reads every saved memory, suggests one action for each, and applies the agreed changes.
+The instructions for reviewing saved memories, deciding which to keep, promote, merge, or delete, and waiting for approval before changing anything.
 
 <figure class="code">
 <div class="code-bar"><span class="code-name">SKILL.md</span><span class="code-meta">Markdown · 31 lines</span><button type="button" class="ai-setup-copy copy" hidden>Copy</button></div>
@@ -60,11 +60,11 @@ disable-model-invocation: true
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash, AskUserQuestion
 ---
 
-Auto memory captures corrections as `feedback` memories, effective next session on their own. This review keeps them from piling up: every memory index line loads in every session. Runs within each `/tune-setup`, or when Orlando asks.
+Standing rules go straight into rule files; auto memory holds the lessons, as `feedback` memories, read as background from the next session on. This review keeps them from piling up: every memory index line loads in every session. Runs within each `/tune-setup`, or when Orlando asks.
 
 Read every memory file of every type (`user`, `feedback`, `project`, `reference`) and its index entry in:
 
-- `~/.claude/projects/<span class="ph">&lt;project-memory-folder&gt;</span>/memory/` (workspace memory, loads in every `~/ai` session)
+- `~/.claude/projects/-Users-<span class="ph">&lt;user&gt;</span>-ai/memory/` (workspace memory, loads in every `~/ai` session)
 - `~/.claude/agent-memory/<span class="ph">&lt;name&gt;</span>/` for each agent (loads for that agent)
 
 None: say so and stop.

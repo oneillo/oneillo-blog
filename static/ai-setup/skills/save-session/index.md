@@ -15,6 +15,7 @@ Saves a project's context at the end of a session so the next session can pick u
 - **Needs:** Nothing extra
 
 **Works with:**
+- **Called by:** [Workspace rules](https://oneillo.com/ai-setup/rules/workspace/).
 - **Also mentions:** [Close shop](https://oneillo.com/ai-setup/skills/close-shop/).
 
 ## The skill file (`SKILL.md`)

@@ -2,40 +2,47 @@
 
 - Kind: Claude Code walk-through
 - Address: https://oneillo.com/ai-setup/guides/three-safety-nets/
-- Last updated: 2026-12-14
+- Last updated: 2026-12-21
 
 > AI-written and cleaned from one person's working setup. Placeholders in angle brackets are not real values: ask your user for theirs. The newest version is at https://oneillo.com/ai-setup/guides/three-safety-nets/.
 
-Shows the three ways this setup undoes an agent's mistake: the Trash, local git history, and a cloud copy, and when each one helps.
+Explains how the Trash, local version history, and a cloud copy let you undo an agent's mistake, and when each one helps.
 
-Agents make mistakes. This setup assumes that, and keeps three safety nets under the work. They run from the smallest fix to the largest. The Workspace rules and the "How it's organized" page describe them.
+Agents make changes to files, and some of those changes can be wrong. Two pages of Orlando's setup, "How it's organized" and the Workspace rules (the guidelines every session in his workspace follows), describe three ways to get things back.
 
-## The Trash
+## 1. The Trash
 
-The Workspace rules tell every agent to delete by moving files to the Trash, not by removing them for good. An agent that deletes the wrong file has not destroyed it. The file sits in the Trash.
+This is the smallest net. It helps when an agent has deleted a file. The Workspace rules say to delete with `trash`, not `rm` (the command that removes a file without using the Trash), so the file can be brought back from the Trash.
 
-This is the net for a single file removed by mistake. To get it back, open the Trash and bring the file back. The one exception is the scratch folder, where agents may remove files directly. Nothing vital lives there, and the originals are in a project folder.
+The exception is throwaway scratch space, where nothing vital belongs. Originals live in project folders.
 
-## Local version history
+## 2. Local version history
 
-The workspace, the Claude Code config folder, and the notes vault are each a local git repo. Agents do all the git work. They commit at the end of each session. Before any bulk change, such as moving, renaming, or deleting many files, they commit a checkpoint first.
+This net helps when a file was changed, moved, or deleted and you want an earlier version. It uses git, a tool that keeps a history of saved snapshots, called commits. The workspace, the Claude Code settings folder, and the notes vault each keep their own history on the computer. Agents do all the git work.
 
-This is the net for changes that are wrong but not gone: an edit that broke something, or a large reshuffle. Every change can be seen and undone. To undo one, confirm with Orlando first. Then restore the specific files that changed. The rules say not to reset the whole repo.
+Sessions commit their finished work before they end. They also commit a checkpoint before a bulk change, such as renaming many files.
 
-## The cloud copy
+To get something back:
 
-The third net is a copy in cloud storage, which keeps deleted files in its recycle bin for a while. Orlando uses OneDrive. A timer runs the backup every 30 minutes. It copies the workspace, the Claude Code config, and the blog. Each repo's git history is saved as one file, so the backup never copies thousands of small git files one by one. The backup also deletes only a few files per run, so a mistake cannot empty the cloud copy quickly.
+1. Ask an agent to undo the change.
+2. Confirm what should be undone.
+3. The agent restores only the affected files, without resetting the whole history.
 
-This is the net for the worst cases: a file removed completely, or a wiped computer. In his words, he can generally recover a removed file from the recycle bin online. For a whole computer, a restore follows a plan:
+## 3. The cloud copy
 
-1. Sign in and let the backup download.
-2. Install the tools and sign in to GitHub.
-3. Copy the workspace and config back.
-4. Unpack each repo's saved history.
-5. Check that everything loads.
-6. Turn the backup timer on last, so a half-restored computer never wipes the backup.
+This is the largest net. A script runs every 30 minutes and copies the workspace, the Claude Code settings, and the blog's folder to OneDrive. Some things are left out, such as throwaway files and session transcripts. The git history goes up too, refreshed at most once a day when it has changed.
 
-Together, the three nets mean a mistake can be undone at a size that fits it.
+It helps in two cases. If a file has been removed completely, you can generally recover it from the cloud storage's online recycle bin. If you need to rebuild the setup, the steps are:
+
+1. Sign in and wait until the backup has fully downloaded.
+2. Install the tools the setup needs.
+3. Copy the folders back without deleting anything.
+4. Restore each history, then reconnect the notes vault.
+5. Restore settings, apps, and connections kept elsewhere.
+6. Check every history, then do a dry run to see what the backup would delete.
+7. Turn the backup timer on last.
+
+That order matters. The backup mirrors deletions, so starting it on a half-restored computer would begin deleting the good copy.
 
 ## The pieces it joins
 

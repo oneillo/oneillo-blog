@@ -1,8 +1,8 @@
 ---
 title: "How a session ends: a walk-through of Orlando's Claude Code setup"
 date: 2026-11-24
-lastmod: 2026-12-04
-summary: "AI-written: Shows how a session saves where a project stands, files what will last, turns corrections into lessons, and commits before it ends."
+lastmod: 2026-12-21
+summary: "AI-written: Shows how a session saves project state, keeps what was learned, and commits its changes so the next session knows where to pick up."
 heading: "How a session ends"
 linkTitle: "How a session ends"
 author: "Orlando O'Neill"
@@ -17,37 +17,33 @@ hideMeta: true
 madeBy: "setup-share"
 ---
 
-<div class="post-description">Shows how a session saves where a project stands, files what will last, turns corrections into lessons, and commits before it ends.</div>
+<div class="post-description">Shows how a session saves project state, keeps what was learned, and commits its changes so the next session knows where to pick up.</div>
 
-<p class="ai-setup-label">Written by AI from Orlando's setup. Last updated <time datetime="2026-12-04">2026-12-04</time>. <a href="/ai-setup/#how-this-section-is-made">How this is made</a>.</p>
+<p class="ai-setup-label">Written by AI from Orlando's setup. Last updated <time datetime="2026-12-21">2026-12-21</time>. <a href="/ai-setup/#how-this-section-is-made">How this is made</a>.</p>
 
-A working session should not end with its lessons trapped in the chat. This setup closes a session in a set order, so the next one can start clean.
+The Workspace rules, a file of shared guidelines that every session follows, set the habits behind a good ending. Each project folder has a <code>context&#46;md</code> file, which a new session reads first. Constraints and decisions go into it as soon as Orlando states them, so they aren't lost if a long conversation gets condensed.
 
-The habits behind this come from the Workspace rules, which every agent follows. They cover when to ask, where files go, how git history is kept, and how feedback is logged. The skills below put those habits into steps.
+When the work is done, Orlando types <code>&#47;close&#45;shop</code> or asks to close shop. This starts the Close shop skill (a skill is a saved set of instructions), which works in three steps.
 
-## Save where the project stands
+## Save where things stand
 
-The Save session skill runs first, with <code>&#47;save&#45;session</code>. It finds the project folder the session worked on, then writes or updates a <code>context&#46;md</code> file at its root. That file holds the goal, the constraints, the current state, the key decisions, the next steps, and the open questions.
+First, Close shop follows the Save session skill for each project the session changed. Save session reviews the conversation and writes or updates <code>context&#46;md</code>: the goal, constraints, current state, key decisions, next steps, and open questions. It checks the files before saying something is done, and it keeps the note short.
 
-If the file already exists, the skill reads it and merges, so earlier decisions are kept. It checks the files before it says anything is done, and it keeps the text short, because a future session reads it at the start.
+Close shop then moves anything that will stay true after the project ends, such as reference material or finished notes, into the knowledge base (Orlando's long-term collection of notes).
 
-## Wrap up the session
+For those new or changed notes, it follows the Connect skill. Connect links them to concept notes, which each gather the sources on one idea. It can also create a concept note when an idea now recurs, and add links across subject areas.
 
-The Close shop skill, run with <code>&#47;close&#45;shop</code>, does the wrap-up in three steps. Step one runs Save session for each project the session changed. Then it moves anything that will stay true after the project ends into the knowledge base, checks it, and notes the move in <code>context&#46;md</code>.
+## Keep the lessons
 
-Step two checks that corrections from the session are saved as feedback memories. Step three commits the session's changes in each local git repo, only the files this session touched.
+Second, Close shop looks for moments when Orlando corrected the approach, repeated himself, or confirmed that an unusual approach worked. A standing rule belongs in a rule file. A lesson goes into Claude Code's auto memory, which later sessions read as background.
 
-## Link what was added
+The Process feedback skill is not one of Close shop's steps. It runs as part of <code>&#47;tune&#45;setup</code>, or when Orlando asks. It reviews the saved memories and proposes which to keep, move into a rule file or skill, turn into an automatic check, merge, or delete. It waits for his input before changing anything.
 
-The Connect skill runs from Close shop for the notes it added. It links each new note to the concept notes it discusses. It creates a concept note only when an idea recurs across at least two sources. It also adds links between areas when the connection is real.
+## Commit
 
-## Turn corrections into lasting lessons
+Third, Close shop commits the session's changes to local version history. It saves only what this session touched, and asks about leftover changes from elsewhere.
 
-The Process feedback skill, run with <code>&#47;process&#45;feedback</code>, comes later. It reads every saved memory and suggests one action for each. A memory might stay, move into a rules file, an agent, or a skill, become a hook, merge with another, or be deleted. Nothing changes until Orlando agrees.
-
-## What you get
-
-A project folder with a current <code>context&#46;md</code>, durable knowledge filed and linked, corrections saved, and the changes committed. The next session reads that file first and knows where to pick up.
+At the end, Orlando gets a short report of what was committed, and a project folder whose <code>context&#46;md</code> tells the next session where to pick up.
 
 ## The pieces it joins
 

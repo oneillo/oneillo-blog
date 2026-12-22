@@ -33,6 +33,7 @@ madeBy: "setup-share"
 <div class="works">
 
 **Works with:**
+- **Called by:** <a href="/ai-setup/rules/workspace/">Workspace rules</a>.
 - **Also mentions:** <a href="/ai-setup/skills/close-shop/">Close shop</a>.
 
 </div>

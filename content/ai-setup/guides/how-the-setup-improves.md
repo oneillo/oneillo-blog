@@ -1,8 +1,8 @@
 ---
 title: "How the setup improves: a walk-through of Orlando's Claude Code setup"
 date: 2026-11-28
-lastmod: 2026-12-04
-summary: "AI-written: Shows how corrections become lessons, reviewed and turned into setup changes, then checked against the current version before Orlando's OK puts them in place."
+lastmod: 2026-12-21
+summary: "AI-written: Shows how corrections become lessons, lessons become proposed changes, and changes get checked before the person's OK puts them in place."
 heading: "How the setup improves"
 linkTitle: "How the setup improves"
 author: "Orlando O'Neill"
@@ -17,33 +17,33 @@ hideMeta: true
 madeBy: "setup-share"
 ---
 
-<div class="post-description">Shows how corrections become lessons, reviewed and turned into setup changes, then checked against the current version before Orlando's OK puts them in place.</div>
+<div class="post-description">Shows how corrections become lessons, lessons become proposed changes, and changes get checked before the person's OK puts them in place.</div>
 
-<p class="ai-setup-label">Written by AI from Orlando's setup. Last updated <time datetime="2026-12-04">2026-12-04</time>. <a href="/ai-setup/#how-this-section-is-made">How this is made</a>.</p>
+<p class="ai-setup-label">Written by AI from Orlando's setup. Last updated <time datetime="2026-12-21">2026-12-21</time>. <a href="/ai-setup/#how-this-section-is-made">How this is made</a>.</p>
 
-This setup is meant to get better over time without getting worse. It does that with a loop. Each step hands something to the next, and nothing changes until Orlando says so.
+This setup improves through a loop: corrections are kept, reviewed, turned into proposals, and tested. Nothing is changed without Orlando's OK.
 
-## Corrections become lessons
+## Keeping lessons
 
-It starts in ordinary sessions. When Orlando corrects Claude, the correction is saved as a <code>feedback</code> memory. It applies from the next session on its own. Over time these memories pile up, and every memory index line loads in every session, so they need a review.
+It starts when Orlando corrects something during a session. A standing rule goes straight into a rule file, meaning a file of instructions that sessions follow. A lesson goes into Claude Code's auto memory, as a <code>feedback</code> memory. Later sessions read it as background.
 
-## The Process feedback skill reviews them
+## Reviewing them
 
-The Process feedback skill, started with <code>&#47;process&#45;feedback</code>, reads every saved memory, both the workspace's and each agent's. For each one, it suggests a single action. The memory can stay where it is, move into a rules file, an agent definition, or a skill, become a hook, merge with a similar memory, or be deleted. It leans toward the narrowest place that fully covers the lesson, and toward merging and deleting, because every line costs context.
+Those memories would pile up, and every line in the memory index loads in every session. The Process feedback skill (a skill is a saved set of instructions for a task) keeps that in check. It reads the memory files and picks one action for each one it would change: merge it, delete it, or promote it somewhere stronger, such as a rule file, an agent definition, a skill, or a hook (an automatic check). The rest stay as memories. It shows the proposed changes and waits for Orlando's input before touching anything.
 
-It shows only the memories it would change and waits for Orlando's input before it touches anything. Then it applies what was agreed.
+## Proposing changes
 
-## The Tune setup skill turns lessons into changes
+The Tune setup skill takes a wider view, and runs the memory review as part of it. It reads Anthropic's current guidance, keeps a file of lessons from this setup, and checks the rules, skills, agents, and other parts against both. It also questions past decisions, so removing things counts as much as adding them. What comes out is a ranked list of proposals, each with what to change, why, the expected effect, and the risk. Nothing changes until Orlando approves specific ones.
 
-The Tune setup skill, started with <code>&#47;tune&#45;setup</code>, runs the memory review as part of its work. It also researches current Anthropic guidance and checks the rules, skills, and agents against it. It then writes a page of proposals, ranked by value. Each one says what to change, why, the expected effect, and the risk. It changes nothing itself.
+## Checking a change
 
-## The Evals skill checks a change
+Once a change to an agent, its model or effort, or an instruction file has been decided on, the Evals skill can check it when Orlando asks. It never goes looking for changes itself. It drafts test cases, makes the changed version as a separate copy that isn't live, and gives the cost before running.
 
-Once Orlando and a session have decided on a specific change, the Evals skill checks it. It never looks for changes on its own. The Evals tool has the current version and the changed version answer the same cases. A blind panel of three AI judges compares the answers. Orlando gets a one-page verdict on whether the change is no worse than what runs now.
+It runs the check with the Evals tool, which checks that a change to an AI agent is no worse than the current one, using blind comparisons by three AI judges and a one-page verdict. The skill then hands Orlando that page as it is.
 
-## Orlando's OK
+## The OK
 
-The checks never replace anything. Whatever the verdict, the change goes in only when Orlando says so in his own words. Until then, the current version keeps running.
+The verdict does not replace anything. Orlando decides, in his own words, whether the new version takes over. Until then, the current one stays.
 
 ## The pieces it joins
 

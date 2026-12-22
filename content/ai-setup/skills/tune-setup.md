@@ -1,8 +1,8 @@
 ---
-title: "Tune setup: a Claude Code skill that proposes setup fixes from Anthropic advice"
+title: "Tune setup: a Claude Code skill that keeps your setup current with new guidance"
 date: 2026-11-22
-lastmod: 2026-11-27
-summary: "AI-written: Researches current Anthropic guidance, then proposes improvements to the agents, skills, and rules of a Claude Code setup."
+lastmod: 2026-12-21
+summary: "AI-written: Checks a Claude Code setup against Anthropic's latest guidance and proposes changes to agents, skills, and rules files for approval."
 heading: "Tune setup"
 linkTitle: "Tune setup"
 author: "Orlando O'Neill"
@@ -17,26 +17,26 @@ hideMeta: true
 madeBy: "setup-share"
 ---
 
-<div class="post-description">Researches current Anthropic guidance, then proposes improvements to the agents, skills, and rules of a Claude Code setup.</div>
+<div class="post-description">Checks a Claude Code setup against Anthropic's latest guidance and proposes changes to agents, skills, and rules files for approval.</div>
 
-<p class="ai-setup-label">Written by AI from Orlando's setup. Last updated <time datetime="2026-11-27">2026-11-27</time>. Also changed: <time datetime="2026-11-22">2026-11-22</time>. <a href="/ai-setup/#how-this-section-is-made">How this is made</a>.</p>
+<p class="ai-setup-label">Written by AI from Orlando's setup. Last updated <time datetime="2026-12-21">2026-12-21</time>. Also changed: <time datetime="2026-11-27">2026-11-27</time>, <time datetime="2026-11-22">2026-11-22</time>. <a href="/ai-setup/#how-this-section-is-made">How this is made</a>.</p>
 
 <section class="facts facts-skill">
 
 <div class="facts-head"><span class="tag tag-skill">Skill</span><span class="facts-cmd"><code>/tune-setup</code></span></div>
 
-- **What it is:** Tune setup is a Claude Code skill that researches Anthropic's current guidance and proposes improvements to a personal setup.
+- **What it is:** Tune setup is a Claude Code skill that researches Anthropic's current guidance and proposes improvements to a Claude Code setup.
 - **How it starts:** You type <code>&#47;tune&#45;setup</code>. Claude doesn't start it by itself.
 - **Where the file goes:** <code>&#126;&#47;&#46;claude&#47;skills&#47;tune&#45;setup&#47;SKILL&#46;md</code>, its other files beside it
 - **Needs:** Nothing extra
 - **To make it yours:** Put your own values where you see <code>&#60;project&#45;folder&#62;</code>.
-  Taken out for privacy: 1 private project folder.
+  Taken out for privacy: 1 private project folder name.
 
 <div class="works">
 
 **Works with:**
 - **Calls:** <a href="/ai-setup/skills/evals/">Evals</a> and <a href="/ai-setup/skills/process-feedback/">Process feedback</a>.
-- **Called by:** <a href="/ai-setup/skills/process-feedback/">Process feedback</a>.
+- **Called by:** <a href="/ai-setup/skills/process-feedback/">Process feedback</a> and <a href="/ai-setup/rules/workspace/">Workspace rules</a>.
 - **Also mentions:** <a href="/ai-setup/skills/save-session/">Save session</a>.
 
 </div>
@@ -49,7 +49,7 @@ madeBy: "setup-share"
 
 <a href="#skill-md">Link to this file</a>
 
-The main instructions for the skill, which Orlando starts by typing /tune-setup. It researches current Anthropic guidance, checks the setup against it, and writes proposals without changing anything.
+The instructions for a periodic review that researches Anthropic's current guidance, checks the setup against it, and proposes changes. Orlando starts it by typing /tune-setup.
 
 <figure class="code">
 <div class="code-bar"><span class="code-name">SKILL.md</span><span class="code-meta">Markdown · 52 lines</span><button type="button" class="ai-setup-copy copy" hidden>Copy</button></div>
@@ -69,7 +69,7 @@ Keeps Orlando&#x27;s Claude Code setup current with Anthropic&#x27;s guidance. I
 
 Read `~/.claude/skills/tune-setup/llm-guidance.md` (create it with the step 3 structure if missing). Note the last-run date, the models it covered and the folder holding that run&#x27;s lookup; read that lookup and research only what&#x27;s new since.
 
-For a full review, follow the pattern of `<span class="ph">&lt;project-folder&gt;</span>` (in `ai-setup/zzCompleted/` once closed): parallel readers by area, a checker that tries to disprove each finding, one page for Orlando.
+For a full review, follow the pattern of `~/ai/projects/ai-setup/<span class="ph">&lt;project-folder&gt;</span>/` (in `ai-setup/zzCompleted/` once closed): parallel readers by area, a checker that tries to disprove each finding, one page for Orlando.
 
 ## 2. Research
 
@@ -95,7 +95,7 @@ Also:
 - Challenge past decisions: for each Lessons entry whose &quot;revisit when&quot; is met, or that new guidance undercuts, propose keeping, changing or dropping it. Removing what no longer earns its place counts as much as adding.
 - Re-check effort and model settings against https://code.claude.com/docs/en/model-config: settings can silently stop applying when a new model ships. Aliases (`opus`, `sonnet`) move to the new model on their own, while effort saved under `modelSettings` is keyed by a full model name and doesn&#x27;t follow; propose the new model&#x27;s entry. Model, effort or pairing choices (a builder&#x27;s model, a reviewer&#x27;s effort) are re-checked on his own cases with the `evals` skill, not carried over (Anthropic: &quot;Run an effort sweep on your own evals rather than carrying settings over&quot;; &quot;Recheck at every model release&quot;).
 - Review memory as `~/.claude/skills/process-feedback/SKILL.md` describes; its proposed changes join the others.
-- If Orlando is at the Mac, ask him to run `/doctor prompt-audit`, `/skill-doctor`, `/context all` and `/insights` and paste the output. They catch outdated prompt patterns, unused skills, built-in features he isn&#x27;t using, and context this skill can&#x27;t measure (system prompt, MCP tools, bundled skills).
+- Run `/doctor prompt-audit`, `/skill-doctor` and `/context all` yourself with `claude -p &quot;<span class="ph">&lt;command&gt;</span>&quot;` from `~/ai` (they change nothing; the audit can&#x27;t read `~/.claude`, so read agents and skills yourself). Ask Orlando to paste only `/insights`. They catch outdated prompt patterns, unused skills, built-in features he isn&#x27;t using, and context this skill can&#x27;t measure (system prompt, MCP tools, bundled skills).
 
 ## 5. Propose, don&#x27;t apply
 
