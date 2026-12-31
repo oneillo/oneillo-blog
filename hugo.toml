@@ -20,6 +20,9 @@ theme = "PaperMod"
   publisherType = "Person"  # a personal blog: search engines read the site as a person, not a company
   sameAs = ["https://www.linkedin.com/in/oneillo/"]  # ties the site to his profile for search engines
 
+[params.analytics.google]
+  SiteVerificationTag = "9pKlmVPJfbgAO6SgEFMds1ogZKIdfqROZjjDbSHhcyA"  # proves to Google Search Console that the site is his; keep it, Google checks again from time to time
+
 [taxonomies]
   tag = "tags"  # tags only: the blog doesn't use categories, so Hugo makes no empty /categories/ page
 
